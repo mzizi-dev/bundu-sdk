@@ -1,0 +1,37 @@
+{
+  "name": "@bundu/skills",
+  "version": "0.1.0",
+  "description": "Practical Bundu ecosystem implementation skills for integrating shared UI, server, identity and cross-device applications with Mzizi Roots.",
+  "license": "MIT",
+  "author": "Nyuchi Africa (Pvt) Ltd",
+  "homepage": "https://github.com/mzizi-dev/bundu-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mzizi-dev/bundu-sdk.git",
+    "directory": "packages/bundu-skills"
+  },
+  "bugs": {
+    "url": "https://github.com/mzizi-dev/bundu-sdk/issues"
+  },
+  "files": [
+    "skills",
+    "plugin.json",
+    ".claude-plugin/plugin.json",
+    "LICENSE"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./plugin.json": "./plugin.json",
+    "./skills/*": "./skills/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "bundu",
+    "mzizi",
+    "agent-skills",
+    "codex",
+    "claude-code"
+  ]
+}

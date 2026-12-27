@@ -1,17 +1,17 @@
 {
-  "name": "@bundu/packages",
+  "name": "@bundu/sdk",
   "version": "0.1.0",
   "private": true,
-  "description": "The workspace that holds the @bundu packages: Nyuchi's implementation of the Mzizi architecture. Private, never published.",
+  "description": "The workspace that holds the @bundu packages: Nyuchi's implementation of the Mzizi architecture, including agent skills. Private, never published.",
   "type": "module",
   "license": "MIT",
   "author": "Nyuchi Africa (Pvt) Ltd",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mzizi-dev/packages-npm.git"
+    "url": "git+https://github.com/mzizi-dev/bundu-sdk.git"
   },
   "bugs": {
-    "url": "https://github.com/mzizi-dev/packages-npm/issues"
+    "url": "https://github.com/mzizi-dev/bundu-sdk/issues"
   },
   "scripts": {
     "canon:fetch": "node scripts/fetch-canon.mjs",

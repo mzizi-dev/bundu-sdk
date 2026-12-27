@@ -1,18 +1,18 @@
-# Mzizi npm packages
+# Bundu SDK
 
-> Shared, publishable UI packages: the Mzizi architecture as `@bundu/ui`, `@bundu/server` and `@bundu/identity`, consumed by the ecosystem's sites and apps.
+> Shared, publishable SDK: the Mzizi architecture as `@bundu/ui`, `@bundu/server`, `@bundu/identity` and `@bundu/skills`, consumed by the ecosystem's sites and apps.
 
-[![Lint](https://github.com/mzizi-dev/packages-npm/actions/workflows/lint.yml/badge.svg)](https://github.com/mzizi-dev/packages-npm/actions/workflows/lint.yml)
-[![Release](https://github.com/mzizi-dev/packages-npm/actions/workflows/release.yml/badge.svg)](https://github.com/mzizi-dev/packages-npm/actions/workflows/release.yml)
+[![Lint](https://github.com/mzizi-dev/bundu-sdk/actions/workflows/lint.yml/badge.svg)](https://github.com/mzizi-dev/bundu-sdk/actions/workflows/lint.yml)
+[![Release](https://github.com/mzizi-dev/bundu-sdk/actions/workflows/release.yml/badge.svg)](https://github.com/mzizi-dev/bundu-sdk/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**Packages:** [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) · [`@bundu/server`](https://www.npmjs.com/package/@bundu/server) | **Architecture:** [mzizi.dev](https://mzizi.dev)
+**Packages:** [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) · [`@bundu/server`](https://www.npmjs.com/package/@bundu/server) · [`@bundu/identity`](https://www.npmjs.com/package/@bundu/identity) · [`@bundu/skills`](https://www.npmjs.com/package/@bundu/skills) | **Architecture:** [mzizi.dev](https://mzizi.dev)
 
 ---
 
 ## What this is
 
-A [pnpm workspace](https://pnpm.io/workspaces) holding the UI packages Mzizi
+A [pnpm workspace](https://pnpm.io/workspaces) holding the SDK packages Mzizi
 publishes to npm. The packages implement the [Mzizi](https://mzizi.dev)
 architecture. Mzizi is a Bundu Foundation project, built by Nyuchi; Nyuchi
 runs its cyber section. Mzizi is a programming language (in research), a design
@@ -21,11 +21,12 @@ architecture; these packages carry the design system and server helpers to npm.
 Mzizi's own registry lives at
 [`mzizi-dev/mzizi-registry`](https://github.com/mzizi-dev/mzizi-registry).
 
-| Package                                                                                          | Framework      | What it is                                                                                                       |
-| ------------------------------------------------------------------------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| [`@bundu/ui`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-ui)             | Astro + React  | The shared UI components for the ecosystem's websites, consoles and apps, in Astro and React                     |
-| [`@bundu/server`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-server)     | Any (Web APIs) | Server-side helpers: sealed cookies, flash, theme, safe redirects, origin checks, security headers, table paging |
-| [`@bundu/identity`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-identity) | React          | A person's own Profile and Settings pages, the same in every app, and the rules behind them                      |
+| Package                                                                                       | Framework      | What it is                                                                                                       |
+| --------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [`@bundu/ui`](https://github.com/mzizi-dev/bundu-sdk/tree/main/packages/bundu-ui)             | Astro + React  | The shared UI components for the ecosystem's websites, consoles and apps, in Astro and React                     |
+| [`@bundu/server`](https://github.com/mzizi-dev/bundu-sdk/tree/main/packages/bundu-server)     | Any (Web APIs) | Server-side helpers: sealed cookies, flash, theme, safe redirects, origin checks, security headers, table paging |
+| [`@bundu/identity`](https://github.com/mzizi-dev/bundu-sdk/tree/main/packages/bundu-identity) | React          | A person's own Profile and Settings pages, the same in every app, and the rules behind them                      |
+| [`@bundu/skills`](./packages/bundu-skills)                                                    | Agent skills   | Practical implementation playbooks for Bundu consumers of the Mzizi architecture                                 |
 
 `@bundu/ui` ships `styles/tokens.css`, `styles/theme.css`, `tokens.json`,
 `tailwind-palette.mjs` and `styles/brand-*.css`. They are outputs of one generator
@@ -55,6 +56,21 @@ without moving `@bundu/ui`. `scripts/registry-identity.mjs` lists the files it t
 
 Never edit those files here. Change the component in the registry (its contract, `.astro` and
 `.tsx` together), then bump the pin and run `pnpm registry:sync`.
+
+## Agent skills and marketplaces
+
+[`@bundu/skills`](./packages/bundu-skills/README.md) is a data-only package and the
+single source for the Bundu SDK plugin. Both marketplace catalogs point to
+`packages/bundu-skills`; they never copy or regenerate a skill tree.
+
+The existing [Mzizi marketplace](https://github.com/mzizi-dev/mzizi-plugin)
+remains the canonical distribution for Mzizi skills, design, language and
+architecture. Use Bundu skills alongside those skills to implement products.
+
+Rust is the first choice across all devices. Use Astro for web UI where needed,
+React Native or a native platform bridge where justified, and Deno over Node
+where supported. JavaScript development uses Vite+ and its VoidZero toolchain.
+npm and pnpm remain necessary for publishing the npm distribution.
 
 ## Tokens
 
@@ -90,7 +106,7 @@ pnpm lint
 ## Publishing
 
 Releases are automatic. On every push to `main` the
-[`release` workflow](https://github.com/mzizi-dev/packages-npm/blob/main/.github/workflows/release.yml)
+[`release` workflow](https://github.com/mzizi-dev/bundu-sdk/blob/main/.github/workflows/release.yml)
 runs the token check and the tests, publishes each package whose `package.json`
 version is not on npm yet, then tags it `<name>@<version>` (for example
 `@bundu/ui@0.3.0`) and creates a GitHub release from that version's
@@ -114,12 +130,12 @@ creates the releases).
 ### Trusted publisher setup (once per package, on npmjs.com)
 
 An owner of the npm org does this for every package the workflow publishes
-(`@bundu/server`, `@bundu/ui`, `@bundu/identity`, and any package added under
+(`@bundu/server`, `@bundu/ui`, `@bundu/identity`, `@bundu/skills`, and any package added under
 `packages/` later):
 
 1. On npmjs.com, open the package → **Settings** → **Trusted publishing** →
    **GitHub Actions**, and enter: organization `mzizi-dev`, repository
-   `packages-npm`, workflow filename `release.yml` (no environment). Under
+   `bundu-sdk`, workflow filename `release.yml` (no environment). Under
    **Allowed actions**, allow **`npm publish`** (direct publishing): the
    workflow publishes directly, and a configuration made after 2026-09-03
    allows only `npm stage publish` unless this is ticked.
@@ -148,8 +164,14 @@ token:
    publishes by OIDC, and its dependants follow.
 
 Each package's `repository.url` must stay
-`git+https://github.com/mzizi-dev/packages-npm.git`: npm checks it against the
+`git+https://github.com/mzizi-dev/bundu-sdk.git`: npm checks it against the
 repository the OIDC token comes from.
+
+## Repository rename and trusted publishing
+
+The previous repository name was `mzizi-dev/packages-npm`. See
+[the migration checklist](./docs/repository-migration.md) before the rename or
+any release while the trusted publishers are being migrated.
 
 ## Versioning
 
@@ -166,5 +188,5 @@ From 2026-10-04 each package follows the org versioning policy
 
 ## Licence
 
-[MIT](https://github.com/mzizi-dev/packages-npm/blob/main/LICENSE) © Nyuchi
+[MIT](https://github.com/mzizi-dev/bundu-sdk/blob/main/LICENSE) © Nyuchi
 Africa (Pvt) Ltd.

@@ -1,4 +1,4 @@
-# AGENTS.md — packages-npm
+# AGENTS.md — bundu-sdk
 
 > For any AI agent working in this repository. The repository's guide is [`CLAUDE.md`](./CLAUDE.md): read it first. Despite its name, it applies to every agent. It covers the commands, which files are generated, branches, releases and versioning, the changelog and CI. This file adds only the org's agent rules, which are the same in every Mzizi repository.
 

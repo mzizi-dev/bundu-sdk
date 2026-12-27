@@ -112,4 +112,4 @@ seconds. If the JWKS can't be reached, the token is refused.
 
 ## Licence
 
-[MIT](https://github.com/mzizi-dev/packages-npm/blob/main/LICENSE) © Nyuchi Africa (Pvt) Ltd.
+[MIT](https://github.com/mzizi-dev/bundu-sdk/blob/main/LICENSE) © Nyuchi Africa (Pvt) Ltd.

@@ -9,7 +9,7 @@
 # This replaces publish.yml, which ran only on a hand-pushed `v*` tag or a
 # published GitHub release. Nobody pushed one after 0.2.0, so the next @bundu/ui and
 # @nyuchi/ui and the new @bundu/server 0.1.0 sat unpublished on `main`
-# (mzizi-dev/packages-npm#25).
+# (mzizi-dev/bundu-sdk#25).
 #
 # Gated in the job, not on another workflow: the offline token check and every
 # package's tests run here, on the exact commit being published, before
@@ -27,7 +27,7 @@
 # Re-running the workflow, or a merge that bumps nothing, does nothing.
 #
 # Publishing to npm: trusted publishing (OIDC), no npm token. Each package
-# on npmjs.com names this workflow (mzizi-dev/packages-npm, release.yml) as its
+# on npmjs.com names this workflow (mzizi-dev/bundu-sdk, release.yml) as its
 # trusted publisher. With `id-token: write`, the npm CLI (>= 11.5.1, installed
 # below) exchanges this job's GitHub OIDC token for a short-lived token that
 # can publish that one package, for this one publish. No npm token secret

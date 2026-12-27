@@ -3,7 +3,8 @@
 All notable changes to the packages in this repository are recorded here:
 [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) (`packages/bundu-ui`) and
 [`@bundu/server`](https://www.npmjs.com/package/@bundu/server) (`packages/bundu-server`) and
-[`@bundu/identity`](https://www.npmjs.com/package/@bundu/identity) (`packages/bundu-identity`).
+[`@bundu/identity`](https://www.npmjs.com/package/@bundu/identity) (`packages/bundu-identity`) and
+[`@bundu/skills`](https://www.npmjs.com/package/@bundu/skills) (`packages/bundu-skills`).
 Each entry names the package it applies to. Older entries also name `@nyuchi/ui`, retired on 2026-10-24.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and all
@@ -38,6 +39,14 @@ Versions published before then are not renumbered.
 
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
+
+## [@bundu/skills 0.1.0] - 2026-12-27
+
+### Added
+
+- Five Bundu implementation skills for application, UI, server, identity and messaging integration.
+- One canonical skill tree shared by the npm package, Codex and Claude Code marketplaces.
+- Mzizi remains the source of architecture, design, registry and developer governance skills.
 
 ## [@bundu/ui 1.9.0] - 2026-12-27
 
