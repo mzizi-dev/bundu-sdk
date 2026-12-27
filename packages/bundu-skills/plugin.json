@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bundu-skills",
+  "version": "0.1.0",
+  "description": "Practical Bundu ecosystem implementation skills for integrating shared UI, server, identity and cross-device applications with Mzizi Roots.",
+  "author": {
+    "name": "Nyuchi Africa (Pvt) Ltd",
+    "email": "support@bundu.org",
+    "url": "https://bundu.org"
+  },
+  "homepage": "https://github.com/mzizi-dev/bundu-sdk",
+  "repository": "https://github.com/mzizi-dev/bundu-sdk",
+  "license": "MIT",
+  "skills": "./skills/"
+}

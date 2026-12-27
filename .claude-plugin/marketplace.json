@@ -1,0 +1,18 @@
+{
+  "name": "bundu-sdk",
+  "owner": {
+    "name": "Nyuchi Africa (Pvt) Ltd",
+    "email": "support@bundu.org",
+    "url": "https://bundu.org"
+  },
+  "metadata": {
+    "description": "Practical Bundu ecosystem implementation skills for integrating shared UI, server, identity and cross-device applications with Mzizi Roots."
+  },
+  "plugins": [
+    {
+      "name": "bundu-skills",
+      "source": "./packages/bundu-skills",
+      "description": "Practical Bundu ecosystem implementation skills for integrating shared UI, server, identity and cross-device applications with Mzizi Roots."
+    }
+  ]
+}

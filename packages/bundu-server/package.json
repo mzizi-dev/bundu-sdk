@@ -5,14 +5,14 @@
   "type": "module",
   "license": "MIT",
   "author": "Nyuchi Africa (Pvt) Ltd",
-  "homepage": "https://github.com/mzizi-dev/packages-npm#readme",
+  "homepage": "https://github.com/mzizi-dev/bundu-sdk#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mzizi-dev/packages-npm.git",
+    "url": "git+https://github.com/mzizi-dev/bundu-sdk.git",
     "directory": "packages/bundu-server"
   },
   "bugs": {
-    "url": "https://github.com/mzizi-dev/packages-npm/issues"
+    "url": "https://github.com/mzizi-dev/bundu-sdk/issues"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

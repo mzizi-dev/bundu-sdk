@@ -63,11 +63,12 @@ describe("changelogSection", () => {
 });
 
 describe("workspacePackages", () => {
-  test("lists the three public packages with a name and version", () => {
+  test("lists the four public packages with a name and version", () => {
     const names = workspacePackages().map((p) => p.name);
     expect(names.sort()).toEqual([
       "@bundu/identity",
       "@bundu/server",
+      "@bundu/skills",
       "@bundu/ui",
     ]);
   });

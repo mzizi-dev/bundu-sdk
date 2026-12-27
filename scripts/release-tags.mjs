@@ -167,7 +167,7 @@ const tagOnOrigin = (tag) =>
 function main() {
   const sha = process.env.GITHUB_SHA || run("git", ["rev-parse", "HEAD"]);
   const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
-  const repo = process.env.GITHUB_REPOSITORY || "mzizi-dev/packages-npm";
+  const repo = process.env.GITHUB_REPOSITORY || "mzizi-dev/bundu-sdk";
   let made = 0;
 
   for (const { name, version } of workspacePackages()) {
