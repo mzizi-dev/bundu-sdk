@@ -39,6 +39,17 @@ Versions published before then are not renumbered.
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
 
+## [@bundu/ui 1.9.0] - 2026-12-27
+
+Built from mzizi-registry@c4191d9. No import changes.
+
+### Added — show both versions on the update card and badge (@bundu/ui, mzizi-registry#905)
+
+- Pass `currentVersion` alongside `version` to `app/UpdatePrompt.astro` or in the detail of `update-prompt:show`.
+  The prompt names both releases in 14px foreground text. Omitting the running version keeps the original wording.
+- The `app/update-prompt` contract moves to 1.1.0. The component pin moves from `6d8d4c1` to `c4191d9`.
+  The density and identity pins stay unchanged.
+
 ## [@bundu/ui 1.8.0] - 2026-12-27
 
 Built from mzizi-registry@6d8d4c1 (4.71.0). No import changes.
