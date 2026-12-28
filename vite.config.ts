@@ -49,7 +49,14 @@ export default defineConfig({
     // 2026-12-22 pin: one path line over 80 columns. Drop it once the registry
     // wraps that line. app/identity.ts (registry n13-identity/mzizi-identity.ts)
     // is synced without semicolons, as in @bundu/identity.
+    //
+    // Every .astro file outside src/starlight is synced from the registry too
+    // (scripts/registry-map.json) and held byte for byte by `registry:check`.
+    // vite-plus 1.11.1 is the first version that formats .astro files.
+    // src/starlight is written here, so it is formatted.
     ignorePatterns: [
+      "packages/bundu-ui/src/*.astro",
+      "packages/bundu-ui/src/{app,discover}/**/*.astro",
       // Everything @bundu/identity syncs from the registry (`pnpm registry:sync`).
       "packages/bundu-identity/src/registry/**",
       "packages/bundu-identity/styles/**",

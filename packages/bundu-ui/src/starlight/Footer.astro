@@ -8,8 +8,8 @@
  * (see plugin.ts for why). Being a direct child of <body>, the <footer> is the
  * page's contentinfo landmark.
  */
-import SiteTitle from 'virtual:starlight/components/SiteTitle';
-import options from 'virtual:bundu-ui/starlight-options';
+import SiteTitle from "virtual:starlight/components/SiteTitle";
+import options from "virtual:bundu-ui/starlight-options";
 
 const { tagline, legal, footerColumns } = options;
 ---
@@ -22,8 +22,7 @@ const { tagline, legal, footerColumns } = options;
         {tagline && <p class="mzizi-footer__tagline">{tagline}</p>}
       </div>
       <div class="mzizi-footer__columns">
-      {
-        footerColumns.map((column) => (
+        {footerColumns.map((column) => (
           <nav class="mzizi-footer__column" aria-label={column.title}>
             <h2 class="mzizi-footer__heading">{column.title}</h2>
             <ul>
@@ -31,26 +30,25 @@ const { tagline, legal, footerColumns } = options;
                 <li>
                   <a
                     href={item.href}
-                    target={item.external ? '_blank' : undefined}
-                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
                   >
                     {item.label}
-                    {item.external && <span class="sr-only"> (opens in a new tab)</span>}
+                    {item.external && (
+                      <span class="sr-only"> (opens in a new tab)</span>
+                    )}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
-        ))
-      }
+        ))}
       </div>
     </div>
-    {
-      legal && (
-        <div class="mzizi-footer__legal">
-          <p>{legal}</p>
-        </div>
-      )
-    }
+    {legal && (
+      <div class="mzizi-footer__legal">
+        <p>{legal}</p>
+      </div>
+    )}
   </div>
 </footer>
