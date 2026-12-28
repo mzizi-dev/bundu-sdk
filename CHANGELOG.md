@@ -47,7 +47,7 @@ Coordinated component registry update from `c4191d9` to `45567b2` (mzizi-registr
 ### Changed
 
 - **Breaking visual contract:** `app/AppShell.astro` moves its mobile drawer close control to the bottom-left, outside independently scrolling navigation. The control respects safe-area insets and has an explicit focus-visible ring. Desktop navigation is unchanged.
-- The `app/app-shell` contract and registry contract index follow the same upstream revision.
+- The `app/app-shell` contract moves from 1.2.0 to 1.3.0, and the registry contract index follows the same upstream revision.
 
 ### Added
 
