@@ -40,6 +40,19 @@ Versions published before then are not renumbered.
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
 
+## [@bundu/ui 2.0.0] - 2026-12-28
+
+Coordinated component registry update from `c4191d9` to `45567b2` (mzizi-registry#914). Existing import paths stay unchanged; token and identity pins stay unchanged.
+
+### Changed
+
+- **Breaking visual contract:** `app/AppShell.astro` moves its mobile drawer close control to the bottom-left, outside independently scrolling navigation. The control respects safe-area insets and has an explicit focus-visible ring. Desktop navigation is unchanged.
+- The `app/app-shell` contract moves from 1.2.0 to 1.3.0, and the registry contract index follows the same upstream revision.
+
+### Added
+
+- `formatTicketPrice` in `@bundu/ui/money` is a display-only adapter for legacy major-unit ticket prices. Invalid currency labels are preserved instead of silently substituting a currency. Continue using typed money for payment arithmetic.
+
 ## [@bundu/skills 0.1.0] - 2026-12-27
 
 ### Added
