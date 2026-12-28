@@ -42,7 +42,7 @@ Versions published before then are not renumbered.
 
 ## [@bundu/ui 2.0.0] - 2026-12-28
 
-Coordinated component registry update from `c4191d9` to `45567b2` (mzizi-registry#914). Existing import paths stay unchanged; token and identity pins stay unchanged.
+Coordinated component registry update from `c4191d9` to `d40183f`, the released registry 4.72.0 (mzizi-registry#914, #922). Existing import paths stay unchanged; token and identity pins stay unchanged.
 
 ### Changed
 
@@ -51,6 +51,8 @@ Coordinated component registry update from `c4191d9` to `45567b2` (mzizi-registr
 
 ### Added
 
+- Twelve icons for chat and workspace apps in `Icon.astro` and `ICON_PATHS`: `list-checks`, `files`, `puzzle`, `hammer`,
+  `gauge`, `signal`, `languages`, `plug`, `graduation-cap`, `folder-input`, `pin-off` and `audio-lines`.
 - `formatTicketPrice` in `@bundu/ui/money` is a display-only adapter for legacy major-unit ticket prices. Invalid currency labels are preserved instead of silently substituting a currency. Continue using typed money for payment arithmetic.
 
 ## [@bundu/skills 0.1.0] - 2026-12-27
