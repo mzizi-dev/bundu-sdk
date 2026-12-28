@@ -20,6 +20,9 @@
  *   ... --from <dir>                          read a local registry checkout instead of GitHub
  *                                             (--tokens-from, --identity-from: for those refs only)
  *
+ * The React builds in @bundu/ui/react/* are not mapped: they keep their registry names in one
+ * folder, and scripts/registry-react.mjs lists them.
+ *
  * @bundu/identity is not mapped either: scripts/registry-identity.mjs lists its
  * files, and it has its own commit (`identityRef`), so it can move without a
  * coordinated major of @bundu/ui.
@@ -52,6 +55,7 @@ import {
   withBunduUi,
 } from "./registry-identity.mjs";
 import { toPackage } from "./registry-imports.mjs";
+import { REACT_SOURCES, reactCss, toReact } from "./registry-react.mjs";
 import { fetchRetry } from "./fetch-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -86,6 +90,12 @@ const EXTRA = [
     registry: "styles/pattern/mzizi-shell.css",
     package: "bundu-ui",
     path: "styles/pattern/mzizi-shell.css",
+  },
+  // The look of react/mzizi-reading-page. An app imports it beside globals.css.
+  {
+    registry: "styles/pattern/mzizi-reading-page.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-reading-page.css",
   },
   // The look of app/ProfilePage.astro and its parts. Only a site's Profile and Settings
   // pages need it, so a site imports it there: globals.css does not.
@@ -162,6 +172,19 @@ for (const [key, a] of Object.entries(map.assets)) {
     body: await read(`components/registry/${key}`, true),
   });
 }
+for (const path of REACT_SOURCES) {
+  outputs.push({
+    file: dest("bundu-ui", `src/react/${basename(path)}`),
+    body: toReact(await read(`components/registry/${path}`), path, map.assets),
+  });
+}
+outputs.push({
+  file: dest("bundu-ui", "styles/react.css"),
+  body: reactCss(
+    await read("styles/globals.css"),
+    await read("components/registry/n1-tokens/mzizi-tokens-globals.css"),
+  ),
+});
 for (const x of EXTRA) {
   outputs.push({ file: dest(x.package, x.path), body: await read(x.registry) });
 }

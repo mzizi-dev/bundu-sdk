@@ -1,7 +1,7 @@
 {
   "name": "@bundu/ui",
-  "version": "2.0.0",
-  "description": "The shared UI components of the Bundu Ecosystem, for its websites, consoles and apps: Nyuchi's implementation of the Mzizi design system. All 21 Mzizi colour families (7 minerals, 7 heritage, 7 experimental) under one --color-* namespace, the nine-step surface ladder, the connectivity status trio, a Tailwind v4 @theme entrypoint and the v3 preset, brand overlays for bundu/nyuchi/mukoko/shamwari/mzizi, machine-readable tokens.json for Expo and Satori, plus Astro website components, pure Astro app patterns for consoles with no framework and no client JavaScript (full-width app shell with a header, a grouped, collapsible sidebar and a phone menu, workspace switcher, command palette, top bar, toolbar, stat tiles, empty states, data table, filters, pagination, detail panel, forms, states, toast, stat tile, bar chart, and the primitives under them), the Discover Standard's pure Astro components for public discover and browse pages (shell, meta, hero, search, category chips, sections, result grid, one card with article, event, circle and place variants, load more, open in Mukoko, and the detail pattern: detail hero, breadcrumb, meta list, actions and related rail), and shadcn CVA + cn() React primitives. Generated from canon — nothing in it is hand-copied.",
+  "version": "2.1.0",
+  "description": "The shared UI components of the Bundu Ecosystem, for its websites, consoles and apps: Nyuchi's implementation of the Mzizi design system. All 21 Mzizi colour families (7 minerals, 7 heritage, 7 experimental) under one --color-* namespace, the nine-step surface ladder, the connectivity status trio, a Tailwind v4 @theme entrypoint and the v3 preset, brand overlays for bundu/nyuchi/mukoko/shamwari/mzizi, machine-readable tokens.json for Expo and Satori, plus Astro website components, pure Astro app patterns for consoles with no framework and no client JavaScript (full-width app shell with a header, a grouped, collapsible sidebar and a phone menu, workspace switcher, command palette, top bar, toolbar, stat tiles, empty states, data table, filters, pagination, detail panel, forms, states, toast, stat tile, bar chart, and the primitives under them), the Discover Standard's pure Astro components for public discover and browse pages (shell, meta, hero, search, category chips, sections, result grid, one card with article, event, circle and place variants, load more, open in Mukoko, and the detail pattern: detail hero, breadcrumb, meta list, actions and related rail), shadcn CVA + cn() React primitives, and the React builds of the header, sidebar, phone menu, footer, reading page, settings rows, discover and trust parts. Generated from canon — nothing in it is hand-copied.",
   "type": "module",
   "license": "MIT",
   "author": "Nyuchi Africa (Pvt) Ltd",
@@ -37,6 +37,110 @@
     "./ui/checkbox": "./src/ui/checkbox.tsx",
     "./ui/tabs": "./src/ui/tabs.tsx",
     "./ui/tooltip": "./src/ui/tooltip.tsx",
+    "./react/mzizi-header": {
+      "types": "./dist/react/mzizi-header.d.ts",
+      "import": "./dist/react/mzizi-header.js"
+    },
+    "./react/mzizi-sidebar": {
+      "types": "./dist/react/mzizi-sidebar.d.ts",
+      "import": "./dist/react/mzizi-sidebar.js"
+    },
+    "./react/sidebar": {
+      "types": "./dist/react/sidebar.d.ts",
+      "import": "./dist/react/sidebar.js"
+    },
+    "./react/tooltip": {
+      "types": "./dist/react/tooltip.d.ts",
+      "import": "./dist/react/tooltip.js"
+    },
+    "./react/mzizi-bottom-nav": {
+      "types": "./dist/react/mzizi-bottom-nav.d.ts",
+      "import": "./dist/react/mzizi-bottom-nav.js"
+    },
+    "./react/mzizi-footer": {
+      "types": "./dist/react/mzizi-footer.d.ts",
+      "import": "./dist/react/mzizi-footer.js"
+    },
+    "./react/mzizi-update-prompt": {
+      "types": "./dist/react/mzizi-update-prompt.d.ts",
+      "import": "./dist/react/mzizi-update-prompt.js"
+    },
+    "./react/app-switcher": {
+      "types": "./dist/react/app-switcher.d.ts",
+      "import": "./dist/react/app-switcher.js"
+    },
+    "./react/theme-toggle": {
+      "types": "./dist/react/theme-toggle.d.ts",
+      "import": "./dist/react/theme-toggle.js"
+    },
+    "./react/app-brand-mark": {
+      "types": "./dist/react/app-brand-mark.d.ts",
+      "import": "./dist/react/app-brand-mark.js"
+    },
+    "./react/site-mineral-strip": {
+      "types": "./dist/react/site-mineral-strip.d.ts",
+      "import": "./dist/react/site-mineral-strip.js"
+    },
+    "./react/mzizi-reading-page": {
+      "types": "./dist/react/mzizi-reading-page.d.ts",
+      "import": "./dist/react/mzizi-reading-page.js"
+    },
+    "./react/settings-layout": {
+      "types": "./dist/react/settings-layout.d.ts",
+      "import": "./dist/react/settings-layout.js"
+    },
+    "./react/discover-section": {
+      "types": "./dist/react/discover-section.d.ts",
+      "import": "./dist/react/discover-section.js"
+    },
+    "./react/discover-result-grid": {
+      "types": "./dist/react/discover-result-grid.d.ts",
+      "import": "./dist/react/discover-result-grid.js"
+    },
+    "./react/discover-search": {
+      "types": "./dist/react/discover-search.d.ts",
+      "import": "./dist/react/discover-search.js"
+    },
+    "./react/discover-category-chip": {
+      "types": "./dist/react/discover-category-chip.d.ts",
+      "import": "./dist/react/discover-category-chip.js"
+    },
+    "./react/discover-category-chips": {
+      "types": "./dist/react/discover-category-chips.d.ts",
+      "import": "./dist/react/discover-category-chips.js"
+    },
+    "./react/mzizi-event-card": {
+      "types": "./dist/react/mzizi-event-card.d.ts",
+      "import": "./dist/react/mzizi-event-card.js"
+    },
+    "./react/mzizi-place-card": {
+      "types": "./dist/react/mzizi-place-card.d.ts",
+      "import": "./dist/react/mzizi-place-card.js"
+    },
+    "./react/mzizi-cover-header": {
+      "types": "./dist/react/mzizi-cover-header.d.ts",
+      "import": "./dist/react/mzizi-cover-header.js"
+    },
+    "./react/mzizi-trust-meter": {
+      "types": "./dist/react/mzizi-trust-meter.d.ts",
+      "import": "./dist/react/mzizi-trust-meter.js"
+    },
+    "./react/mzizi-trust-gate": {
+      "types": "./dist/react/mzizi-trust-gate.d.ts",
+      "import": "./dist/react/mzizi-trust-gate.js"
+    },
+    "./react/mzizi-verified-badge": {
+      "types": "./dist/react/mzizi-verified-badge.d.ts",
+      "import": "./dist/react/mzizi-verified-badge.js"
+    },
+    "./react/app-tier-status": {
+      "types": "./dist/react/app-tier-status.d.ts",
+      "import": "./dist/react/app-tier-status.js"
+    },
+    "./react/mzizi-icons": {
+      "types": "./dist/react/mzizi-icons.d.ts",
+      "import": "./dist/react/mzizi-icons.js"
+    },
     "./Hero.astro": "./src/Hero.astro",
     "./Section.astro": "./src/Section.astro",
     "./SectionHeader.astro": "./src/SectionHeader.astro",
@@ -212,9 +316,11 @@
     "./styles/theme.css": "./styles/theme.css",
     "./styles/color-scheme.css": "./styles/color-scheme.css",
     "./styles/globals.css": "./styles/globals.css",
+    "./styles/react.css": "./styles/react.css",
     "./styles/density.css": "./styles/density.css",
     "./styles/pattern/floor.css": "./styles/pattern/floor.css",
     "./styles/pattern/mzizi-shell.css": "./styles/pattern/mzizi-shell.css",
+    "./styles/pattern/mzizi-reading-page.css": "./styles/pattern/mzizi-reading-page.css",
     "./styles/pattern/mzizi-profile.css": "./styles/pattern/mzizi-profile.css",
     "./styles/pattern/mzizi-theme.css": "./styles/pattern/mzizi-theme.css",
     "./styles/brand-bundu.css": "./styles/brand-bundu.css",
@@ -265,6 +371,34 @@
     "tailwind-merge": ">=3.6.0 <4",
     "uqr": ">=0.1.3 <0.2.0"
   },
+  "peerDependencies": {
+    "lucide-react": ">=1.88.0 <2",
+    "next": ">=15",
+    "next-themes": ">=0.4.6 <1",
+    "radix-ui": ">=1.8.4 <2",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    },
+    "next-themes": {
+      "optional": true
+    },
+    "radix-ui": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
   "files": [
     "src",
     "dist",
@@ -295,11 +429,19 @@
     "starlight"
   ],
   "devDependencies": {
+    "@types/react": ">=19",
+    "@types/react-dom": ">=19",
     "astro": ">=7.5.3",
     "css-select": ">=7.0.0",
     "domhandler": ">=6.0.1",
     "domutils": ">=4.1.2",
     "htmlparser2": ">=12.0.0",
+    "jsdom": ">=30.1.3",
+    "lucide-react": ">=1.88.0 <2",
+    "next-themes": ">=0.4.6 <1",
+    "radix-ui": ">=1.8.4 <2",
+    "react": ">=19.3.1",
+    "react-dom": ">=19.3.1",
     "tailwindcss": "4.3.5",
     "typescript": "^6.0.3"
   }

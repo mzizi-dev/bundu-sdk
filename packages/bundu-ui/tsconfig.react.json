@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "rootDir": "src/react",
+    "outDir": "dist/react"
+  },
+  "include": ["src/react/**/*.ts", "src/react/**/*.tsx", "react-env.d.ts"],
+  "exclude": []
+}

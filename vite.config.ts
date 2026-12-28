@@ -60,6 +60,10 @@ export default defineConfig({
       // Everything @bundu/identity syncs from the registry (`pnpm registry:sync`).
       "packages/bundu-identity/src/registry/**",
       "packages/bundu-identity/styles/**",
+      // The React parts, and their stylesheet: synced the same way.
+      "packages/bundu-ui/src/react/**",
+      "packages/bundu-ui/styles/pattern/mzizi-reading-page.css",
+      "packages/bundu-ui/styles/react.css",
       "packages/bundu-ui/styles/density.css",
       "packages/bundu-ui/test/contract-runner.ts",
       "packages/bundu-ui/src/markdown-parse.ts",
