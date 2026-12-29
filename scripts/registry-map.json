@@ -595,6 +595,11 @@
       "path": "src/Icon.astro",
       "registry": "n2-primitives/site-icon.astro"
     },
+    "project-icons": {
+      "package": "bundu-ui",
+      "path": "src/project-icons.ts",
+      "registry": "n2-primitives/project-icons.ts"
+    },
     "site-icons": {
       "package": "bundu-ui",
       "path": "src/icons.ts",

@@ -20,6 +20,49 @@ async function draw(element: ReturnType<typeof h>) {
 }
 
 describe("@bundu/identity", () => {
+  it("builds a settings page from the package alone, in the reader's language", async () => {
+    const box = await draw(
+      h(
+        identity.ProfileWordsProvider,
+        {
+          words: {
+            signedOut: "Hauna kupinda",
+            signIn: "Pinda",
+            youAreHere: "Uri pano",
+          },
+        },
+        h(identity.MziziProfileCard, {
+          view: "settings",
+          signIn: { href: "/sign-in" },
+        }),
+        h(
+          identity.SettingsSection,
+          { title: "Kuverenga" },
+          h(identity.SettingsSwitchRow, {
+            label: "Mavara makuru",
+            defaultChecked: true,
+          }),
+        ),
+        h(identity.AppList, {
+          apps: identity.bunduAppsFor(),
+          currentApp: "kweli",
+        }),
+      ),
+    );
+    for (const word of [
+      "Hauna kupinda",
+      "Pinda",
+      "Mavara makuru",
+      "Mukoko Kweli",
+      "Uri pano",
+    ])
+      expect(box.textContent).toContain(word);
+    expect(box.textContent).not.toContain("Sign in");
+    expect(
+      box.querySelector('[role="switch"]')?.getAttribute("aria-checked"),
+    ).toBe("true");
+  });
+
   it("exports the card, the tabs, the parts and the rules", () => {
     for (const name of [
       "MziziProfileCard",
@@ -32,6 +75,10 @@ describe("@bundu/identity", () => {
       "AddressForm",
       "AppList",
       "WelcomeStep",
+      "ProfileWordsProvider",
+      "SettingsSection",
+      "SettingsSwitchRow",
+      "bunduAppsFor",
       "profileInitials",
     ])
       expect(identity, name).toHaveProperty(name, expect.any(Function));
@@ -82,7 +129,7 @@ describe("@bundu/identity", () => {
     const screens = readdirSync(folder).filter((file) =>
       /^mzizi-profile-.*\.js$/.test(file),
     );
-    expect(screens).toHaveLength(3);
+    expect(screens).toHaveLength(4);
     for (const file of screens)
       expect(readFileSync(join(folder, file), "utf8")).toMatch(
         /^"use client";/,

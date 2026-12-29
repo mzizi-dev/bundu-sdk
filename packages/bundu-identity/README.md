@@ -22,6 +22,7 @@ global stylesheet:
 @import "tailwindcss";
 @import "@bundu/ui/styles/theme.css";
 @import "@bundu/ui/styles/globals.css";
+@import "@bundu/ui/styles/react.css";
 @import "@bundu/identity/styles/with-bundu-ui.css";
 @import "@bundu/identity/styles/mzizi-profile.css";
 
@@ -29,7 +30,9 @@ global stylesheet:
 @source "../node_modules/@bundu/identity/dist";
 ```
 
-An app that does not use `@bundu/ui` replaces its two lines and `with-bundu-ui.css` with `tokens.css`, `floor.css` and
+`react.css` (`@bundu/ui` 2.1.0 or later) is what lets a switch show on and off.
+
+An app that does not use `@bundu/ui` replaces its three lines and `with-bundu-ui.css` with `tokens.css`, `floor.css` and
 `mzizi-theme.css` from `@bundu/identity/styles/`, and gives Tailwind the colours and the
 `h-field` height that the text field names. The top of `mzizi-profile.css` lists the tokens it reads.
 
@@ -88,7 +91,31 @@ export function ProfilePage({ person, interests, saveName, saveChoice }) {
 ```
 
 Settings is the same card with `view="settings"` and the same tabs, holding `ThemeChoice`,
-`DeviceList`, `OrganizationList` and `AppList`.
+`DeviceList`, `OrganizationList` and `AppList`. Your app's own settings go in the same rows:
+
+```tsx
+import { AppList, SettingsLinkRow, SettingsSection, SettingsSwitchRow, bunduAppsFor } from "@bundu/identity";
+
+<SettingsSection title="Reading">
+  <SettingsLinkRow label="Language" value="ChiShona" href="/settings/language" />
+  <SettingsSwitchRow label="Larger text" checked={large} onCheckedChange={setLarge} />
+</SettingsSection>
+<AppList apps={bunduAppsFor()} currentApp="kweli" />
+```
+
+## In another language
+
+Everything the parts say by themselves is in one list, `PROFILE_WORDS`. Put `ProfileWordsProvider`
+round the page and pass the words you have. A word you leave out stays in English. Translate whole
+sentences: `{name}` and `{label}` can go anywhere in them.
+
+```tsx
+<ProfileWordsProvider words={{ signIn: "Pinda", signOutDevice: "Budisa {name}" }}>
+  <ProfilePage />
+</ProfileWordsProvider>
+```
+
+The labels you pass yourself, such as a tab's or a row's, are yours to translate.
 
 | Part                                            | What it is for                                                |
 | ----------------------------------------------- | ------------------------------------------------------------- |
@@ -97,7 +124,9 @@ Settings is the same card with `view="settings"` and the same tabs, holding `The
 | `InterestPicker`, `ActivityPicker`              | One shared list of choices, always on a tab, never in a popup |
 | `ThemeChoice`                                   | Device, light or dark                                         |
 | `DeviceList`, `OrganizationList`, `AddressForm` | Where someone is signed in, who they belong to, their places  |
-| `AppList`                                       | The other apps they can move to                               |
+| `AppList`, `bunduAppsFor`                       | The other apps they can move to                               |
+| `SettingsSection`, `SettingsSwitchRow` and more | Your own settings, in the same rows                           |
+| `ProfileWordsProvider`                          | The parts' own words in the reader's language                 |
 | `WelcomeStep`                                   | Asking for a name and a photo the first time                  |
 
 A handler that saves may return a promise. The part says "Saved" when it resolves, and says that the

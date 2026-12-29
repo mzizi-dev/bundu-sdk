@@ -40,6 +40,24 @@ Versions published before then are not renumbered.
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
 
+## [@bundu/ui 2.2.0] - 2026-12-29
+
+Built from mzizi-registry 4.74.0.
+
+- **Icons and colours for projects:** `@bundu/ui/project-icons` lists 40 subjects a person can pick, each with an icon of its own and one of five palette colours. Store the `id` and the `tone`. Thirteen icons are new: `laugh`, `gamepad`, `bitcoin`, `football`, `dumbbell`, `drum`, `shirt`, `paw-print`, `plane`, `route`, `car`, `scroll-text` and `baby`.
+- `@bundu/ui/icons` exports `ICON_PATHS`, for a script that has to draw an icon.
+- The React sidebar works without a `TooltipProvider` of your own round it.
+- The state styles in `react.css` also match a bare `data-open` or `data-checked`, as Base UI writes them.
+- The React trust gate no longer writes a person's score to the console, and the React footer's extra link attributes cannot replace a link's address, `target` or `rel`.
+
+## [@bundu/identity 0.2.0] - 2026-12-29
+
+Built from mzizi-registry 4.74.0. An app can now build its Profile and Settings pages from this package alone (#205).
+
+- **In any language:** `ProfileWordsProvider` replaces any word the parts say by themselves. `PROFILE_WORDS` is the whole list. Words left out stay in English.
+- **The settings rows:** `SettingsSection`, `SettingsRow`, `SettingsSwitchRow`, `SettingsLinkRow`, `SettingsChoice` and the rest of `settings-layout`. A row with a switch needs `@bundu/ui/styles/react.css` (`@bundu/ui` 2.1.0 or later) to show on and off.
+- **The list of apps:** `BUNDU_APPS` and `bunduAppsFor()`, for `AppList`. Mukoko Kweli is in it.
+
 ## [@bundu/ui 2.1.0] - 2026-12-29
 
 Component registry update from `d40183f` to `40e73a1`, the released registry 4.73.0 (mzizi-registry#924). Existing import paths stay unchanged; token and identity pins stay unchanged.

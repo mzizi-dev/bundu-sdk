@@ -4,3 +4,6 @@ export * from "./rules.js";
 export * from "./registry/mzizi-profile-card.js";
 export * from "./registry/mzizi-profile-tabs.js";
 export * from "./registry/mzizi-profile-parts.js";
+export * from "./registry/mzizi-profile-words.js";
+export * from "./registry/settings-layout.js";
+export * from "./registry/bundu-apps.js";
