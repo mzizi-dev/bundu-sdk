@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import { requiresRegistrySource } from "./registry-provenance.mjs";
+import { requiresRegistrySource as required } from "./registry-provenance.mjs";
 
 describe("registry source provenance", () => {
   test("requires upstream sources for server implementation files", () => {
@@ -10,7 +10,7 @@ describe("registry source provenance", () => {
       "src/deep/retry.mts",
       "src/transport.js",
     ]) {
-      expect(requiresRegistrySource("bundu-server", path)).toBe(true);
+      expect(required("bundu-server", path)).toBe(true);
     }
   });
 
@@ -23,16 +23,15 @@ describe("registry source provenance", () => {
       "src/sentry.ts",
       "src/cache.test.ts",
     ]) {
-      expect(requiresRegistrySource("bundu-server", path)).toBe(false);
+      expect(required("bundu-server", path)).toBe(false);
     }
-    expect(requiresRegistrySource("bundu-server", "src/new/csp.ts")).toBe(true);
+    expect(required("bundu-server", "src/new/csp.ts")).toBe(true);
   });
 
   test("protects identity's generated sources and web Astro components", () => {
-    expect(
-      requiresRegistrySource("bundu-identity", "src/registry/custom.tsx"),
-    ).toBe(true);
-    expect(requiresRegistrySource("bundu-identity", "src/rules.ts")).toBe(false);
-    expect(requiresRegistrySource("bundu-ui", "src/app/Chat.astro")).toBe(true);
+    const identity = "bundu-identity";
+    expect(required(identity, "src/registry/custom.tsx")).toBe(true);
+    expect(required(identity, "src/rules.ts")).toBe(false);
+    expect(required("bundu-ui", "src/app/Chat.astro")).toBe(true);
   });
 });
