@@ -1,6 +1,6 @@
 {
   "name": "@bundu/ui",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "The shared UI components of the Bundu Ecosystem, for its websites, consoles and apps: Nyuchi's implementation of the Mzizi design system. All 21 Mzizi colour families (7 minerals, 7 heritage, 7 experimental) under one --color-* namespace, the nine-step surface ladder, the connectivity status trio, a Tailwind v4 @theme entrypoint and the v3 preset, brand overlays for bundu/nyuchi/mukoko/shamwari/mzizi, machine-readable tokens.json for Expo and Satori, plus Astro website components, pure Astro app patterns for consoles with no framework and no client JavaScript (full-width app shell with a header, a grouped, collapsible sidebar and a phone menu, workspace switcher, command palette, top bar, toolbar, stat tiles, empty states, data table, filters, pagination, detail panel, forms, states, toast, stat tile, bar chart, and the primitives under them), the Discover Standard's pure Astro components for public discover and browse pages (shell, meta, hero, search, category chips, sections, result grid, one card with article, event, circle and place variants, load more, open in Mukoko, and the detail pattern: detail hero, breadcrumb, meta list, actions and related rail), shadcn CVA + cn() React primitives, and the React builds of the header, sidebar, phone menu, footer, reading page, settings rows, discover and trust parts. Generated from canon — nothing in it is hand-copied.",
   "type": "module",
   "license": "MIT",
@@ -108,6 +108,26 @@
     "./react/mzizi-action-menu": {
       "types": "./dist/react/mzizi-action-menu.d.ts",
       "import": "./dist/react/mzizi-action-menu.js"
+    },
+    "./react/mzizi-chat-message": {
+      "types": "./dist/react/mzizi-chat-message.d.ts",
+      "import": "./dist/react/mzizi-chat-message.js"
+    },
+    "./react/mzizi-message-box": {
+      "types": "./dist/react/mzizi-message-box.d.ts",
+      "import": "./dist/react/mzizi-message-box.js"
+    },
+    "./react/mzizi-pick-list": {
+      "types": "./dist/react/mzizi-pick-list.d.ts",
+      "import": "./dist/react/mzizi-pick-list.js"
+    },
+    "./react/app-shell": {
+      "types": "./dist/react/app-shell.d.ts",
+      "import": "./dist/react/app-shell.js"
+    },
+    "./react/app-side-nav": {
+      "types": "./dist/react/app-side-nav.d.ts",
+      "import": "./dist/react/app-side-nav.js"
     },
     "./react/discover-section": {
       "types": "./dist/react/discover-section.d.ts",
@@ -262,6 +282,9 @@
     "./app/TaskColumn.astro": "./src/app/TaskColumn.astro",
     "./app/SidePanel.astro": "./src/app/SidePanel.astro",
     "./app/ActionMenu.astro": "./src/app/ActionMenu.astro",
+    "./app/ChatMessage.astro": "./src/app/ChatMessage.astro",
+    "./app/MessageBox.astro": "./src/app/MessageBox.astro",
+    "./app/PickList.astro": "./src/app/PickList.astro",
     "./app/DataTable.astro": "./src/app/DataTable.astro",
     "./app/FilterBar.astro": "./src/app/FilterBar.astro",
     "./app/Pagination.astro": "./src/app/Pagination.astro",
@@ -298,6 +321,16 @@
       "types": "./dist/app/task-state.d.ts",
       "import": "./dist/app/task-state.js",
       "default": "./dist/app/task-state.js"
+    },
+    "./app/message-receipt": {
+      "types": "./dist/app/message-receipt.d.ts",
+      "import": "./dist/app/message-receipt.js",
+      "default": "./dist/app/message-receipt.js"
+    },
+    "./app/pick-list-control": {
+      "types": "./dist/app/pick-list-control.d.ts",
+      "import": "./dist/app/pick-list-control.js",
+      "default": "./dist/app/pick-list-control.js"
     },
     "./app/nav": {
       "types": "./dist/app/nav.d.ts",
@@ -364,6 +397,8 @@
     "./styles/pattern/mzizi-profile.css": "./styles/pattern/mzizi-profile.css",
     "./styles/pattern/mzizi-workspace.css": "./styles/pattern/mzizi-workspace.css",
     "./styles/pattern/mzizi-page.css": "./styles/pattern/mzizi-page.css",
+    "./styles/pattern/mzizi-sidebar.css": "./styles/pattern/mzizi-sidebar.css",
+    "./styles/pattern/mzizi-chat.css": "./styles/pattern/mzizi-chat.css",
     "./styles/pattern/mzizi-theme.css": "./styles/pattern/mzizi-theme.css",
     "./styles/brand-bundu.css": "./styles/brand-bundu.css",
     "./styles/brand-nyuchi.css": "./styles/brand-nyuchi.css",

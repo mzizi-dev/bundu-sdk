@@ -18,6 +18,8 @@ import { declarations } from "./registry-density.mjs";
 /** Under components/registry/ in the registry. Each is `@bundu/ui/react/<name>`. */
 export const REACT_EXPORTS = [
   // The frame.
+  "n7-shell/app-shell.tsx",
+  "n7-shell/app-side-nav.tsx",
   "n7-shell/mzizi-header.tsx",
   "n7-shell/mzizi-sidebar.tsx",
   "n2-primitives/sidebar.tsx",
@@ -38,6 +40,10 @@ export const REACT_EXPORTS = [
   "n6-pages/mzizi-task-column.tsx",
   "n6-pages/mzizi-side-panel.tsx",
   "n6-pages/mzizi-action-menu.tsx",
+  // A chat: a message, the box it is written in and the list "/" opens.
+  "n6-pages/mzizi-chat-message.tsx",
+  "n6-pages/mzizi-message-box.tsx",
+  "n6-pages/mzizi-pick-list.tsx",
   // Browsing.
   "n6-pages/discover-section.tsx",
   "n6-pages/discover-result-grid.tsx",
@@ -75,7 +81,10 @@ export const REACT_PARTS = [
   "n3-brand/mzizi-harness.tsx",
   "n3-brand/mzizi-trust-tier-data.ts",
   "n3-brand/mzizi-trust-tiers.ts",
+  "n6-pages/mzizi-message-receipt.ts",
+  "n6-pages/mzizi-pick-list-control.ts",
   "n6-pages/mzizi-task-state.ts",
+  "n7-shell/app-nav.ts",
 ];
 
 export const REACT_SOURCES = [...REACT_EXPORTS, ...REACT_PARTS];

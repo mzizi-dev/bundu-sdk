@@ -605,6 +605,41 @@ import TaskItem from "@bundu/ui/app/TaskItem.astro";
 `@bundu/ui/react/mzizi-search-field`, `mzizi-task-item`, `mzizi-task-column`, `mzizi-side-panel`
 and `mzizi-action-menu`, and read the same stylesheet.
 
+### A chat
+
+One look for messages between people and with an assistant. It needs no Tailwind and no React.
+
+```astro
+---
+import "@bundu/ui/styles/pattern/mzizi-chat.css";
+import ChatMessage from "@bundu/ui/app/ChatMessage.astro";
+import MessageBox from "@bundu/ui/app/MessageBox.astro";
+import PickList from "@bundu/ui/app/PickList.astro";
+---
+
+<div data-slot="chat-messages" role="log">
+  <ChatMessage from="me" name="You" receipt="read" time="14:05">When do I plant?</ChatMessage>
+  <ChatMessage from="assistant" name="Shamwari"><p>After the first good rain.</p></ChatMessage>
+</div>
+<MessageBox id="q" label="Message Shamwari" action="/chat">
+  <PickList slot="picks" id="skills" label="Skills" field="q" trigger="/" items={skills} />
+</MessageBox>
+```
+
+- `ChatMessage` is `from` "me", "other" or "assistant". `receipt` is one of the nine states in
+  `@bundu/ui/app/message-receipt`, drawn as a picture with words. Slots: `attachments`, `actions`.
+- `MessageBox` sends on Enter and starts a new line on Shift+Enter. Set `data-state="busy"` on the form
+  while an answer is written: the round button then stops it (`[data-action="stop"]`), and the words
+  wait. Slots: `picks`, `notes`, `attachments`, `tools`, `end`.
+- `PickList` tells the app with a `mzizi-pick` event whose `detail.value` is the item's. `fillPicks`
+  in `@bundu/ui/app/pick-list-control` changes its items from a script. For the commands of an app,
+  put a `SearchField` and a `PickList` without `trigger` in a `<dialog data-slot="command-dialog">`.
+
+React builds are `@bundu/ui/react/mzizi-chat-message`, `mzizi-message-box` and `mzizi-pick-list`.
+
+An app without Tailwind draws `AppShell` and `SideNav` with `styles/pattern/mzizi-sidebar.css`. Their
+React builds are `@bundu/ui/react/app-shell` and `app-side-nav`.
+
 ## Discover patterns (the Mzizi Discover Standard)
 
 One design for every public discover and browse page in the Mukoko family:

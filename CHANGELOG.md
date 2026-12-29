@@ -22,6 +22,27 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 2.4.0] - 2026-12-29
+
+### Added
+
+- (@bundu/ui) `app/ChatMessage.astro`, `app/MessageBox.astro` and `app/PickList.astro`: one message,
+  the box it is written in and the list "/" opens, for chats between people and with an assistant.
+  `@bundu/ui/app/message-receipt` has the nine states of a message, and
+  `@bundu/ui/app/pick-list-control` fills a list from a script.
+- (@bundu/ui) `AppShell` takes `drawer="slide"`: on a phone the page moves aside. `SideNav` items take
+  `count`, `countLabel` and `locked`, the reason a person can't open a place.
+- (@bundu/ui) React builds at `@bundu/ui/react/mzizi-chat-message`, `mzizi-message-box`,
+  `mzizi-pick-list`, `app-shell` and `app-side-nav`.
+- (@bundu/ui) `styles/pattern/mzizi-chat.css` draws the chat parts, and
+  `styles/pattern/mzizi-sidebar.css` draws `AppShell` and `SideNav` in an app without Tailwind.
+
+### Changed
+
+- (@bundu/ui) `registryRef` moves to registry 4.77.0.
+- (@bundu/ui) `AppShell` draws its `sidebar-footer` slot on a phone too, and a link chosen in the open
+  drawer closes it. The collapsed rail leaves out a place with no icon.
+
 ## [@bundu/ui 2.3.0] - 2026-12-29
 
 ### Added

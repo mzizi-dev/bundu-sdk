@@ -442,24 +442,27 @@ describe("the discover breadcrumb meets the floor", () => {
   });
 });
 
-describe.each(["mzizi-profile.css", "mzizi-workspace.css", "mzizi-page.css"])(
-  "%s",
-  (sheet) => {
-    it("reads only properties that this package defines", () => {
-      const read = (file: string) =>
-        readFileSync(new URL(`../styles/${file}`, import.meta.url), "utf8");
-      const css = read(`pattern/${sheet}`);
-      const defined = new Set(
-        ["tokens.css", "density.css", "theme.css", "pattern/floor.css"]
-          .map(read)
-          .concat(css)
-          .flatMap((text) =>
-            [...text.matchAll(/^\s*(--[\w-]+):/gm)].map((m) => m[1]),
-          ),
-      );
-      const used = [...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]);
-      expect(used.length).toBeGreaterThan(10);
-      expect(used.filter((name) => !defined.has(name))).toEqual([]);
-    });
-  },
-);
+describe.each([
+  "mzizi-profile.css",
+  "mzizi-workspace.css",
+  "mzizi-page.css",
+  "mzizi-sidebar.css",
+  "mzizi-chat.css",
+])("%s", (sheet) => {
+  it("reads only properties that this package defines", () => {
+    const read = (file: string) =>
+      readFileSync(new URL(`../styles/${file}`, import.meta.url), "utf8");
+    const css = read(`pattern/${sheet}`);
+    const defined = new Set(
+      ["tokens.css", "density.css", "theme.css", "pattern/floor.css"]
+        .map(read)
+        .concat(css)
+        .flatMap((text) =>
+          [...text.matchAll(/^\s*(--[\w-]+):/gm)].map((m) => m[1]),
+        ),
+    );
+    const used = [...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]);
+    expect(used.length).toBeGreaterThan(10);
+    expect(used.filter((name) => !defined.has(name))).toEqual([]);
+  });
+});
