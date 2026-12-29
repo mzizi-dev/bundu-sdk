@@ -40,6 +40,27 @@ Versions published before then are not renumbered.
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
 
+## [@bundu/ui 2.1.0] - 2026-12-29
+
+Component registry update from `d40183f` to `40e73a1`, the released registry 4.73.0 (mzizi-registry#924). Existing import paths stay unchanged; token and identity pins stay unchanged.
+
+### Added
+
+- `@bundu/ui/react/*` (#206): the React builds of the header, sidebar, phone menu, footer, app list, update prompt, reading page,
+  settings rows, discover parts, event and place cards, and trust parts, built from the same registry files as the Astro ones.
+  A Next.js app imports them instead of copying about 40 files. `react`, `next`, `next-themes`, `radix-ui` and
+  `lucide-react` are optional peers: an Astro site installs none of them.
+- `styles/react.css`: the sidebar's colours and the on, off, open and closed states those parts are drawn with; and
+  `styles/pattern/mzizi-reading-page.css`.
+
+### Fixed
+
+- Text fields and selects draw an edge you can see (3:1, WCAG 1.4.11) (#207).
+
+### Security
+
+- `parseMarkdown` limits the size of a table, so a short text can't draw thousands of cells.
+
 ## [@bundu/ui 2.0.0] - 2026-12-28
 
 Coordinated component registry update from `c4191d9` to `d40183f`, the released registry 4.72.0 (mzizi-registry#914, #922). Existing import paths stay unchanged; token and identity pins stay unchanged.

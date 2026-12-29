@@ -3,8 +3,9 @@
 // to strip types from files under node_modules; nyuchi/packages-npm#45).
 //
 // Hand-written tooling. It reads the synced sources in src/ and never edits
-// them. The .astro and .tsx files are not built: only bundlers consume them,
-// and they stay as source.
+// them. The .astro and src/ui/*.tsx files are not built: only bundlers consume
+// them, and they stay as source. The React parts in src/react/ are built to
+// dist/react/, so an app needs no setting to compile a package.
 //
 // The synced sources import each other extensionless (`../icons`), which a
 // bundler resolves but Node's ESM loader does not. tsc emits the specifiers
@@ -30,7 +31,7 @@ const SPECIFIER = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])(\.{1,2}\/[^"']+)\2/g;
 
 /** Appends `.js` (or `/index.js`) to a relative specifier that has no extension. */
 export function withExtension(spec, fromFile) {
-  if (/\.(?:[cm]?js|json|css|astro|tsx?)$/.test(spec)) return spec;
+  if (/\.(?:[cm]?js|json|css|astro|png|tsx?)$/.test(spec)) return spec;
   const target = resolve(dirname(fromFile), spec);
   if (existsSync(`${target}.js`)) return `${spec}.js`;
   if (existsSync(join(target, "index.js"))) return `${spec}/index.js`;
@@ -78,9 +79,10 @@ if (
     "tsc",
   );
   rmSync(DIST, { recursive: true, force: true });
-  execFileSync(process.execPath, [tsc, "-p", "tsconfig.build.json"], {
-    cwd: PKG,
-    stdio: "inherit",
-  });
+  for (const project of ["tsconfig.build.json", "tsconfig.react.json"])
+    execFileSync(process.execPath, [tsc, "-p", project], {
+      cwd: PKG,
+      stdio: "inherit",
+    });
   console.log(`dist: rewrote relative specifiers in ${rewriteDist()} files`);
 }

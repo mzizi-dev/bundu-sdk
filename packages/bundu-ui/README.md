@@ -610,6 +610,76 @@ state switches (`ResultGrid state`, `LoadMore state`, `DiscoverCard badgeTone`,
 `CategoryChip current`) are attributes styled by classes, so the template needs
 no logic.
 
+## React apps (`@bundu/ui/react/*`)
+
+The shared frame and its parts for a React app, from the same registry files as the Astro ones, so
+an app updates them like any other package instead of copying them.
+
+| Import `@bundu/ui/react/…`                                                                                                                       | For                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
+| `mzizi-header`, `mzizi-sidebar`, `sidebar`, `tooltip`, `mzizi-bottom-nav`, `mzizi-footer`, `app-switcher`, `theme-toggle`, `mzizi-update-prompt` | The frame round every page       |
+| `app-brand-mark`, `site-mineral-strip`, `mzizi-icons`                                                                                            | The marks and the icons          |
+| `mzizi-reading-page`, `settings-layout`                                                                                                          | Pages to read, and settings rows |
+| `discover-section`, `discover-result-grid`, `discover-search`, `discover-category-chip`, `discover-category-chips`                               | Browsing                         |
+| `mzizi-event-card`, `mzizi-place-card`, `mzizi-cover-header`                                                                                     | Events and places                |
+| `mzizi-trust-meter`, `mzizi-trust-gate`, `mzizi-verified-badge`, `app-tier-status`                                                               | Trust                            |
+
+```sh
+pnpm add @bundu/ui react react-dom next next-themes radix-ui lucide-react
+```
+
+They are optional peers: an Astro site installs none of them. The header, sidebar and phone menu read
+the page's address from `next/navigation`, so those three need Next.js.
+
+```css
+@import "tailwindcss";
+@import "@bundu/ui/styles/theme.css";
+@import "@bundu/ui/styles/globals.css";
+@import "@bundu/ui/styles/react.css"; /* the sidebar's colours, and the on, off and open states */
+@import "@bundu/ui/styles/pattern/mzizi-reading-page.css"; /* only for mzizi-reading-page */
+@source "../node_modules/@bundu/ui/src/react"; /* the path from this file */
+```
+
+```tsx
+"use client";
+
+import { ThemeProvider } from "next-themes";
+import {
+  BOTTOM_NAV_CLEARANCE,
+  MziziBottomNav,
+} from "@bundu/ui/react/mzizi-bottom-nav";
+import { MziziHeader } from "@bundu/ui/react/mzizi-header";
+import { Home, Search } from "@bundu/ui/react/mzizi-icons";
+import { MziziSidebar } from "@bundu/ui/react/mzizi-sidebar";
+import { SidebarInset, SidebarProvider } from "@bundu/ui/react/sidebar";
+import { TooltipProvider } from "@bundu/ui/react/tooltip";
+
+const items = [
+  { id: "home", label: "Home", href: "/", icon: Home },
+  { id: "search", label: "Search", href: "/search", icon: Search },
+];
+
+export function Frame({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider attribute="class">
+      <TooltipProvider>
+        <SidebarProvider>
+          <MziziSidebar appName="Kweli" brand="kweli" sections={[{ items }]} />
+          <SidebarInset className={BOTTOM_NAV_CLEARANCE}>
+            <MziziHeader appName="Kweli" brand="kweli" />
+            {children}
+          </SidebarInset>
+          <MziziBottomNav items={items} />
+        </SidebarProvider>
+      </TooltipProvider>
+    </ThemeProvider>
+  );
+}
+```
+
+The person's own Profile and Settings pages are in
+[`@bundu/identity`](https://www.npmjs.com/package/@bundu/identity).
+
 ## Starlight docs shell (`@bundu/ui/starlight`)
 
 The standard Mzizi shell and theme for [Astro Starlight](https://starlight.astro.build)

@@ -35,7 +35,10 @@ const targetOf = (v: string | { import?: string }) =>
 // Exports whose published target is a TypeScript module (not .astro/.tsx,
 // which only bundlers consume). `.d.ts` is a declaration, not source.
 const isTsSource = (t: string) => /\.ts$/.test(t) && !t.endsWith(".d.ts");
-const tsExports = Object.entries(pkg.exports).filter(([, v]) => {
+// The React parts are excepted: they import images and the app's router, which its bundler
+// supplies. src/react.test.ts draws them.
+const tsExports = Object.entries(pkg.exports).filter(([name, v]) => {
+  if (name.startsWith("./react/")) return false;
   const t = targetOf(v);
   return t.endsWith(".js") || isTsSource(t);
 });
