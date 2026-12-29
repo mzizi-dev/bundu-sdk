@@ -448,6 +448,7 @@ describe.each([
   "mzizi-page.css",
   "mzizi-sidebar.css",
   "mzizi-chat.css",
+  "mzizi-payment.css",
 ])("%s", (sheet) => {
   it("reads only properties that this package defines", () => {
     const read = (file: string) =>

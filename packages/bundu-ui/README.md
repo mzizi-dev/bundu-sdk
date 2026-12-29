@@ -642,6 +642,47 @@ React builds are `@bundu/ui/react/mzizi-chat-message`, `mzizi-message-box` and `
 An app without Tailwind draws `AppShell` and `SideNav` with `styles/pattern/mzizi-sidebar.css`. Their
 React builds are `@bundu/ui/react/app-shell` and `app-side-nav`.
 
+### Paying
+
+What a person pays for, how they pay, how the payment is doing and the receipt. It needs no script, no
+Tailwind and no React.
+
+```astro
+---
+import "@bundu/ui/styles/pattern/mzizi-payment.css";
+import OrderSummary from "@bundu/ui/OrderSummary.astro";
+import PaymentMethodPicker from "@bundu/ui/PaymentMethodPicker.astro";
+import PaymentStatus from "@bundu/ui/PaymentStatus.astro";
+
+const lines = [
+  { label: "Early bird ticket", detail: "2 × US$10.00", amountMinor: 2000 },
+  { label: "Booking fee", amountMinor: 50, kind: "fee" },
+];
+const methods = [
+  { id: "mobile-money", label: "Mobile money", icon: "smartphone", needsPhone: true },
+  { id: "bank", label: "Bank transfer", icon: "landmark" },
+];
+---
+
+<OrderSummary title="Your order" lines={lines} totalMinor={2050} currency="USD" locale="en-ZW" />
+<form method="post">
+  <PaymentMethodPicker legend="How do you want to pay?" methods={methods} />
+  <button>Pay</button>
+</form>
+<PaymentStatus state="waiting" />
+```
+
+- Amounts are whole numbers in the currency's minor unit. There is no default currency, language,
+  provider or method, and every word can be passed in.
+- `PaymentMethodPicker` shows the phone number field while a method with `needsPhone` is chosen. Check
+  the number on the server too, and give the page back with `error` or `phone.error`.
+- `PaymentStatus` is `state` "waiting", "paid", "failed", "cancelled", "expired" or "unconfirmed". A
+  payment nobody could confirm is "unconfirmed", never "failed", so nobody pays twice.
+- `PaymentReceipt` prints without its buttons.
+
+React builds are `@bundu/ui/react/order-summary`, `payment-method-picker`, `payment-status` and
+`payment-receipt`.
+
 ## Discover patterns (the Mzizi Discover Standard)
 
 One design for every public discover and browse page in the Mukoko family:

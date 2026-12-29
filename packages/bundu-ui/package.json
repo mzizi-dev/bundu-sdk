@@ -1,6 +1,6 @@
 {
   "name": "@bundu/ui",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "The shared UI components of the Bundu Ecosystem, for its websites, consoles and apps: Nyuchi's implementation of the Mzizi design system. All 21 Mzizi colour families (7 minerals, 7 heritage, 7 experimental) under one --color-* namespace, the nine-step surface ladder, the connectivity status trio, a Tailwind v4 @theme entrypoint and the v3 preset, brand overlays for bundu/nyuchi/mukoko/shamwari/mzizi, machine-readable tokens.json for Expo and Satori, plus Astro website components, pure Astro app patterns for consoles with no framework and no client JavaScript (full-width app shell with a header, a grouped, collapsible sidebar and a phone menu, workspace switcher, command palette, top bar, toolbar, stat tiles, empty states, data table, filters, pagination, detail panel, forms, states, toast, stat tile, bar chart, and the primitives under them), the Discover Standard's pure Astro components for public discover and browse pages (shell, meta, hero, search, category chips, sections, result grid, one card with article, event, circle and place variants, load more, open in Mukoko, and the detail pattern: detail hero, breadcrumb, meta list, actions and related rail), shadcn CVA + cn() React primitives, and the React builds of the header, sidebar, phone menu, footer, reading page, settings rows, discover and trust parts. Generated from canon — nothing in it is hand-copied.",
   "type": "module",
   "license": "MIT",
@@ -100,6 +100,22 @@
     "./react/mzizi-plugin-item": {
       "types": "./dist/react/mzizi-plugin-item.d.ts",
       "import": "./dist/react/mzizi-plugin-item.js"
+    },
+    "./react/order-summary": {
+      "types": "./dist/react/order-summary.d.ts",
+      "import": "./dist/react/order-summary.js"
+    },
+    "./react/payment-method-picker": {
+      "types": "./dist/react/payment-method-picker.d.ts",
+      "import": "./dist/react/payment-method-picker.js"
+    },
+    "./react/payment-status": {
+      "types": "./dist/react/payment-status.d.ts",
+      "import": "./dist/react/payment-status.js"
+    },
+    "./react/payment-receipt": {
+      "types": "./dist/react/payment-receipt.d.ts",
+      "import": "./dist/react/payment-receipt.js"
     },
     "./react/mzizi-task-column": {
       "types": "./dist/react/mzizi-task-column.d.ts",
@@ -240,6 +256,15 @@
       "types": "./dist/reading-time.d.ts",
       "import": "./dist/reading-time.js",
       "default": "./dist/reading-time.js"
+    },
+    "./OrderSummary.astro": "./src/OrderSummary.astro",
+    "./PaymentMethodPicker.astro": "./src/PaymentMethodPicker.astro",
+    "./PaymentStatus.astro": "./src/PaymentStatus.astro",
+    "./PaymentReceipt.astro": "./src/PaymentReceipt.astro",
+    "./payment-parts": {
+      "types": "./dist/payment-parts.d.ts",
+      "import": "./dist/payment-parts.js",
+      "default": "./dist/payment-parts.js"
     },
     "./DeviceCode.astro": "./src/DeviceCode.astro",
     "./device-code-format": {
@@ -408,6 +433,7 @@
     "./styles/pattern/mzizi-workspace.css": "./styles/pattern/mzizi-workspace.css",
     "./styles/pattern/mzizi-page.css": "./styles/pattern/mzizi-page.css",
     "./styles/pattern/mzizi-sidebar.css": "./styles/pattern/mzizi-sidebar.css",
+    "./styles/pattern/mzizi-payment.css": "./styles/pattern/mzizi-payment.css",
     "./styles/pattern/mzizi-chat.css": "./styles/pattern/mzizi-chat.css",
     "./styles/pattern/mzizi-theme.css": "./styles/pattern/mzizi-theme.css",
     "./styles/brand-bundu.css": "./styles/brand-bundu.css",

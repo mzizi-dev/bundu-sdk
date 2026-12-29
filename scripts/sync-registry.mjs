@@ -125,6 +125,12 @@ const EXTRA = [
     package: "bundu-ui",
     path: "styles/pattern/mzizi-chat.css",
   },
+  // The look of OrderSummary, PaymentMethodPicker, PaymentStatus and PaymentReceipt.
+  {
+    registry: "styles/pattern/mzizi-payment.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-payment.css",
+  },
   // The look of app/PageHeader, EmptyState and StateMessage for an app without Tailwind.
   {
     registry: "styles/pattern/mzizi-page.css",
