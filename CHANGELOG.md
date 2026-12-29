@@ -22,6 +22,22 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 2.9.0] - 2026-12-29
+
+### Added
+
+- (@bundu/ui) `react/mzizi-header`, `react/mzizi-sidebar` and `react/mzizi-bottom-nav` take `linkAs`:
+  pass Next.js's `Link`, so that a page change needs no full load. Without it they draw a plain `<a>`,
+  as before.
+- (@bundu/ui) `react/mzizi-sidebar`: an item takes `locked`, the reason a person can't open it. The row
+  shows the reason and a padlock, and is no link. The app's server still has to refuse the page.
+
+### Changed
+
+- (@bundu/ui) `registryRef` moves to registry 4.83.0.
+- (@bundu/ui) `styles/density.css` follows the same registry commit as the components, so the sizes and
+  the parts can't drift apart (mzizi-dev/mzizi-registry#829). No value changes.
+
 ## [@bundu/ui 2.8.0] - 2026-12-29
 
 ### Added
