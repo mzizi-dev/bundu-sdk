@@ -1,6 +1,6 @@
 {
   "name": "@bundu/ui",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "The shared UI components of the Bundu Ecosystem, for its websites, consoles and apps: Nyuchi's implementation of the Mzizi design system. All 21 Mzizi colour families (7 minerals, 7 heritage, 7 experimental) under one --color-* namespace, the nine-step surface ladder, the connectivity status trio, a Tailwind v4 @theme entrypoint and the v3 preset, brand overlays for bundu/nyuchi/mukoko/shamwari/mzizi, machine-readable tokens.json for Expo and Satori, plus Astro website components, pure Astro app patterns for consoles with no framework and no client JavaScript (full-width app shell with a header, a grouped, collapsible sidebar and a phone menu, workspace switcher, command palette, top bar, toolbar, stat tiles, empty states, data table, filters, pagination, detail panel, forms, states, toast, stat tile, bar chart, and the primitives under them), the Discover Standard's pure Astro components for public discover and browse pages (shell, meta, hero, search, category chips, sections, result grid, one card with article, event, circle and place variants, load more, open in Mukoko, and the detail pattern: detail hero, breadcrumb, meta list, actions and related rail), shadcn CVA + cn() React primitives, and the React builds of the header, sidebar, phone menu, footer, reading page, settings rows, discover and trust parts. Generated from canon — nothing in it is hand-copied.",
   "type": "module",
   "license": "MIT",
@@ -96,6 +96,10 @@
     "./react/mzizi-task-item": {
       "types": "./dist/react/mzizi-task-item.d.ts",
       "import": "./dist/react/mzizi-task-item.js"
+    },
+    "./react/mzizi-plugin-item": {
+      "types": "./dist/react/mzizi-plugin-item.d.ts",
+      "import": "./dist/react/mzizi-plugin-item.js"
     },
     "./react/mzizi-task-column": {
       "types": "./dist/react/mzizi-task-column.d.ts",
@@ -279,6 +283,7 @@
     "./app/PageHeader.astro": "./src/app/PageHeader.astro",
     "./app/SearchField.astro": "./src/app/SearchField.astro",
     "./app/TaskItem.astro": "./src/app/TaskItem.astro",
+    "./app/PluginItem.astro": "./src/app/PluginItem.astro",
     "./app/TaskColumn.astro": "./src/app/TaskColumn.astro",
     "./app/SidePanel.astro": "./src/app/SidePanel.astro",
     "./app/ActionMenu.astro": "./src/app/ActionMenu.astro",
@@ -321,6 +326,11 @@
       "types": "./dist/app/task-state.d.ts",
       "import": "./dist/app/task-state.js",
       "default": "./dist/app/task-state.js"
+    },
+    "./app/plugin-state": {
+      "types": "./dist/app/plugin-state.d.ts",
+      "import": "./dist/app/plugin-state.js",
+      "default": "./dist/app/plugin-state.js"
     },
     "./app/message-receipt": {
       "types": "./dist/app/message-receipt.d.ts",
