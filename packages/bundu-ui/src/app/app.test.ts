@@ -37,6 +37,7 @@ import PageHeader from "./PageHeader.astro";
 import SearchField from "./SearchField.astro";
 import SidePanel from "./SidePanel.astro";
 import TaskColumn from "./TaskColumn.astro";
+import Notice from "./Notice.astro";
 import PluginItem from "./PluginItem.astro";
 import TaskItem from "./TaskItem.astro";
 import Pagination from "./Pagination.astro";
@@ -1096,6 +1097,19 @@ describe("tasks, search, a panel and a menu", () => {
     const listed = await render(PluginItem, { name: "Kweli" });
     expect(listed).not.toContain('data-slot="plugin-state"');
     expect(listed).not.toContain("<button");
+  });
+
+  test("a notice is a named section that can wait hidden, and never an alert", async () => {
+    const html = await render(Notice, {
+      title: "Complete your profile",
+      action: "Add",
+      href: "/profile",
+      hidden: true,
+    });
+    expect(html).toContain('aria-labelledby="notice-title"');
+    expect(html).toMatch(/<section[^>]* hidden/);
+    expect(html).toContain('aria-label="Add: Complete your profile"');
+    expect(html).not.toContain("role=");
   });
 
   test("an address that would run a script is never a link", async () => {

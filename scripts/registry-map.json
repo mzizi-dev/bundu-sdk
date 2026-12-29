@@ -175,6 +175,11 @@
       "path": "src/app/StateMessage.astro",
       "registry": "n6-pages/app-state-message.astro"
     },
+    "app-notice": {
+      "package": "bundu-ui",
+      "path": "src/app/Notice.astro",
+      "registry": "n7-shell/app-notice.astro"
+    },
     "app-tab-nav": {
       "package": "bundu-ui",
       "path": "src/app/TabNav.astro",

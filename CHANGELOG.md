@@ -22,6 +22,18 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 2.8.0] - 2026-12-29
+
+### Added
+
+- (@bundu/ui) `app/Notice.astro` and `react/app-notice`: one thing a person still has to do, at the top of
+  an app, such as "Complete your profile". A title, one line, and one link or button. It has no close
+  button, is not an alert, and waits with `hidden`. `mzizi-shell.css` draws it.
+
+### Changed
+
+- (@bundu/ui) `registryRef` moves to registry 4.82.0.
+
 ## [@bundu/ui 2.7.0] - 2026-12-29
 
 ### Added
