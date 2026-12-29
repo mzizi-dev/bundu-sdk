@@ -32,7 +32,18 @@
 }
 
 /* The mineral strip is the registry's site/mineral-strip, mounted once by
-   PageFrame.astro as a vertical bar down the left edge of the page. */
+   PageFrame.astro as a vertical bar down the left edge of the page. On a phone
+   it makes its own room, so the page starts after it (mzizi-registry#948).
+   Starlight's header and its "On this page" bar are fixed to the screen, so
+   they add that room themselves, and the text takes the same 21px edge. */
+@media (width < 48rem) {
+  :root {
+    --sl-content-pad-x: var(--mzizi-pad-x);
+  }
+  mobile-starlight-toc nav {
+    padding-inline-start: var(--strip-room, 0px);
+  }
+}
 
 /* ── Header ──────────────────────────────────────────────────────────────── */
 
@@ -40,7 +51,8 @@
    the page, bottom border and a blurred background once scrolled. */
 .page > header.header {
   padding-block: 0;
-  padding-inline: var(--mzizi-pad-x);
+  padding-inline: calc(var(--mzizi-pad-x) + var(--strip-room, 0px))
+    var(--mzizi-pad-x);
   background-color: transparent;
   border-bottom-color: transparent;
   transition:

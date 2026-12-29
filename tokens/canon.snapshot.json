@@ -684,7 +684,7 @@
     },
     {
       "cssVar": "--assurance-documented",
-      "dark": "#4B66FE",
+      "dark": "#4E69FE",
       "kind": "ui",
       "light": "#283593",
       "name": "assurance-documented"
@@ -775,7 +775,7 @@
     },
     {
       "cssVar": "--assurance-none-container",
-      "dark": "#1E1D1A",
+      "dark": "#2E2C29",
       "kind": "surface",
       "light": "#E5E4E1",
       "name": "assurance-none-container"
@@ -789,7 +789,7 @@
     },
     {
       "cssVar": "--assurance-none-text",
-      "dark": "#CCCCCA",
+      "dark": "#D3D3D1",
       "kind": "text",
       "light": "#504F4E",
       "name": "assurance-none-text"
@@ -922,14 +922,14 @@
     },
     {
       "cssVar": "--border",
-      "dark": "#2A2927",
+      "dark": "#393734",
       "kind": "ui",
       "light": "#E7E5E0",
       "name": "border"
     },
     {
       "cssVar": "--border-control",
-      "dark": "#818180",
+      "dark": "#807F7D",
       "kind": "ui",
       "light": "#787774",
       "name": "border-control"
@@ -950,9 +950,9 @@
     },
     {
       "cssVar": "--card",
-      "dark": "#131211",
+      "dark": "#1E1D1A",
       "kind": "surface",
-      "light": "#EEEEEC",
+      "light": "#FFFFFF",
       "name": "card"
     },
     {
@@ -1111,7 +1111,7 @@
     },
     {
       "cssVar": "--destructive-text",
-      "dark": "#F3C0BD",
+      "dark": "#F4C2BF",
       "kind": "text",
       "light": "#98201A",
       "name": "destructive-text"
@@ -1160,7 +1160,7 @@
     },
     {
       "cssVar": "--muted-foreground",
-      "dark": "#CCCCCA",
+      "dark": "#D3D3D1",
       "kind": "text",
       "light": "#504F4E",
       "name": "muted-foreground"
@@ -1209,9 +1209,9 @@
     },
     {
       "cssVar": "--popover",
-      "dark": "#23221F",
+      "dark": "#2E2C29",
       "kind": "surface",
-      "light": "#E0DFDC",
+      "light": "#EEEEEC",
       "name": "popover"
     },
     {
@@ -1258,7 +1258,7 @@
     },
     {
       "cssVar": "--secondary",
-      "dark": "#1E1D1A",
+      "dark": "#2E2C29",
       "kind": "fill",
       "light": "#E5E4E1",
       "name": "secondary"
@@ -1272,14 +1272,14 @@
     },
     {
       "cssVar": "--sidebar",
-      "dark": "#131211",
+      "dark": "#1E1D1A",
       "kind": "surface",
-      "light": "#EEEEEC",
+      "light": "#FFFFFF",
       "name": "sidebar"
     },
     {
       "cssVar": "--sidebar-accent",
-      "dark": "#1E1D1A",
+      "dark": "#2E2C29",
       "kind": "surface",
       "light": "#E5E4E1",
       "name": "sidebar-accent"
@@ -1293,7 +1293,7 @@
     },
     {
       "cssVar": "--sidebar-border",
-      "dark": "#2A2927",
+      "dark": "#393734",
       "kind": "ui",
       "light": "#E7E5E0",
       "name": "sidebar-border"
@@ -1482,7 +1482,7 @@
     },
     {
       "cssVar": "--status-neutral-container",
-      "dark": "#1E1D1A",
+      "dark": "#2E2C29",
       "kind": "surface",
       "light": "#E5E4E1",
       "name": "status-neutral-container"
@@ -1496,7 +1496,7 @@
     },
     {
       "cssVar": "--status-neutral-text",
-      "dark": "#CCCCCA",
+      "dark": "#D3D3D1",
       "kind": "text",
       "light": "#504F4E",
       "name": "status-neutral-text"
@@ -1650,14 +1650,14 @@
     },
     {
       "cssVar": "--text-secondary",
-      "dark": "#CCCCCA",
+      "dark": "#D3D3D1",
       "kind": "text",
       "light": "#504F4E",
       "name": "text-secondary"
     },
     {
       "cssVar": "--text-tertiary",
-      "dark": "#B3B3B1",
+      "dark": "#BABAB8",
       "kind": "text",
       "light": "#6B6A69",
       "name": "text-tertiary"
@@ -1783,7 +1783,7 @@
     },
     {
       "cssVar": "--tier-unverified-container",
-      "dark": "#1E1D1A",
+      "dark": "#2E2C29",
       "kind": "surface",
       "light": "#E5E4E1",
       "name": "tier-unverified-container"
@@ -1797,7 +1797,7 @@
     },
     {
       "cssVar": "--tier-unverified-text",
-      "dark": "#CCCCCA",
+      "dark": "#D3D3D1",
       "kind": "text",
       "light": "#504F4E",
       "name": "tier-unverified-text"
@@ -1832,7 +1832,7 @@
       "usage": "Hover fills, selected rows, soft highlights. Cobalt container."
     },
     {
-      "dark": "#2A2927",
+      "dark": "#393734",
       "light": "#E7E5E0",
       "name": "border",
       "usage": "Canonical hairline — cards, dividers, tables. Decorative and never the only cue; not for the edge of a control (input, select, checkbox, radio, switch), which is the `border-control` role (APCA Lc 30 and 3:1) once components adopt it. Warm stone, not cool gray."

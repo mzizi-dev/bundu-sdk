@@ -74,16 +74,17 @@
 
 @layer components {
   /* Containers — Anthropic-style narrow editorial column + wide grid */
+  /* On a phone, the page's own edge (mzizi-registry#948), so a band and the header line up. */
   .container-custom {
-    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-10;
+    @apply max-w-7xl mx-auto px-(--space-page-x) sm:px-8 lg:px-10;
   }
 
   .container-narrow {
-    @apply max-w-narrow mx-auto px-6 sm:px-8;
+    @apply max-w-narrow mx-auto px-(--space-page-x) sm:px-8;
   }
 
   .container-prose {
-    @apply max-w-3xl mx-auto px-6 sm:px-8;
+    @apply max-w-3xl mx-auto px-(--space-page-x) sm:px-8;
   }
 
   /* Inline text links: underlined at rest, so a link in running text is

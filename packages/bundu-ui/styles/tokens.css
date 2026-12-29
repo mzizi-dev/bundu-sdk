@@ -171,18 +171,21 @@
   --canvas: var(--background);
   --foreground: #1a1a17;
   --ink: var(--foreground);
-  /* Dark was #1a1917 before 0.2.0 — drift fix 3. Light stays white: a marketing
-     card floats above the base by design. */
+  /* Dark is `container`: `surface` is 1.04:1 from the page, so a card on it did
+     not show (mzizi-registry#943). Light stays white: a marketing card floats
+     above the base by design. */
   --card: #ffffff;
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  /* A menu opens over a card, so it stands a step from it. It was the card's
+     own colour (mzizi-registry#943). */
+  --popover: var(--surface);
   --popover-foreground: var(--card-foreground);
   /* Drift fix 6. Canon: "Cobalt is the exceptional mineral for links/info only
      — do not use it as --primary." Every brand-*.css overlay repoints this;
      tanzanite is the unbranded default. */
   --primary: var(--color-tanzanite);
   --primary-foreground: #ffffff;
-  /* Light was #f4f2ec before 0.2.0 — drift fix 5. */
+  /* A quiet button's fill, a step from the card (mzizi-registry#943). */
   --secondary: var(--container);
   --secondary-foreground: var(--foreground);
   --muted: var(--container); /* Light was #f4f2ec before 0.2.0 — drift fix 4. */
@@ -518,27 +521,31 @@
   --canvas: var(--background);
   --foreground: #f0efe9;
   --ink: var(--foreground);
-  /* Dark was #1a1917 before 0.2.0 — drift fix 3. Light stays white: a marketing
-     card floats above the base by design. */
-  --card: var(--surface);
+  /* Dark is `container`: `surface` is 1.04:1 from the page, so a card on it did
+     not show (mzizi-registry#943). Light stays white: a marketing card floats
+     above the base by design. */
+  --card: var(--container);
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  /* A menu opens over a card, so it stands a step from it. It was the card's
+     own colour (mzizi-registry#943). */
+  --popover: var(--raised);
   --popover-foreground: var(--card-foreground);
   /* Drift fix 6. Canon: "Cobalt is the exceptional mineral for links/info only
      — do not use it as --primary." Every brand-*.css overlay repoints this;
      tanzanite is the unbranded default. */
   --primary: var(--color-tanzanite);
   --primary-foreground: #1a1917;
-  --secondary: #2a2927; /* Light was #f4f2ec before 0.2.0 — drift fix 5. */
+  /* A quiet button's fill, a step from the card (mzizi-registry#943). */
+  --secondary: var(--raised);
   --secondary-foreground: var(--foreground);
   --muted: #2a2927; /* Light was #f4f2ec before 0.2.0 — drift fix 4. */
-  --muted-foreground: #ccccca;
+  --muted-foreground: #d3d3d1;
   --accent: var(--color-cobalt-container);
   --accent-foreground: var(--color-cobalt-on-container);
   --destructive: #f2b8b5;
   --destructive-foreground: #1a1917;
   --destructive-container: #3e1818;
-  --border: #2a2927;
+  --border: #393734;
   --input: #100f0e;
   /* Focus ring colour — ink, so it contrasts with every surface. On
      focus-visible the element's border turns --ring and a 3px --ring halo at
@@ -571,7 +578,7 @@
      component names — --status-* tones, --tier-* verification tiers, chart and
      category series. Resolved Mzizi values; regenerate with `pnpm canon:fetch
      && pnpm tokens:build`. */
-  --assurance-documented: #4b66fe;
+  --assurance-documented: #4e69fe;
   --assurance-documented-container: #0d1442;
   --assurance-documented-on-container: #c7ccea;
   --assurance-documented-text: #c6cfff;
@@ -584,9 +591,9 @@
   --assurance-licensed-on-container: #e3c2e8;
   --assurance-licensed-text: #dcc8ff;
   --assurance-none: #a09c93;
-  --assurance-none-container: #1e1d1a;
+  --assurance-none-container: #2e2c29;
   --assurance-none-on-container: #e5e5e3;
-  --assurance-none-text: #ccccca;
+  --assurance-none-text: #d3d3d1;
   --assurance-otp: #00b0ff;
   --assurance-otp-container: #001f3f;
   --assurance-otp-on-container: #b3e5fc;
@@ -603,7 +610,7 @@
   --attestation-domain-container: #3a1a0e;
   --attestation-domain-on-container: #ffd3c2;
   --attestation-domain-text: #ffc3b0;
-  --border-control: #818180;
+  --border-control: #807f7d;
   --category-1: #00b0ff;
   --category-2: #b388ff;
   --category-3: #64ffda;
@@ -621,7 +628,7 @@
   --chart-negative: #f2b8b5;
   --chart-neutral: #a09c93;
   --chart-positive: #64ffda;
-  --destructive-text: #f3c0bd;
+  --destructive-text: #f4c2bf;
   --hero-text: #ffffff;
   --on-surface-qr: #0e0d0c;
   --overlay-foreground: #e5e5e3;
@@ -647,9 +654,9 @@
   --status-info-on-container: #b3e5fc;
   --status-info-text: #86dcff;
   --status-neutral: #a09c93;
-  --status-neutral-container: #1e1d1a;
+  --status-neutral-container: #2e2c29;
   --status-neutral-on-container: #e5e5e3;
-  --status-neutral-text: #ccccca;
+  --status-neutral-text: #d3d3d1;
   --status-premium: #b388ff;
   --status-premium-container: #1a0033;
   --status-premium-on-container: #e3c2e8;
@@ -668,8 +675,8 @@
   --status-warning-text: #ffd740;
   --surface-qr: #ffffff;
   --text-primary: #e5e5e3;
-  --text-secondary: #ccccca;
-  --text-tertiary: #b3b3b1;
+  --text-secondary: #d3d3d1;
+  --text-tertiary: #babab8;
   --tier-community: #e1b07e;
   --tier-community-container: #3e2817;
   --tier-community-on-container: #f5e6d3;
@@ -687,7 +694,7 @@
   --tier-otp-on-container: #b3e5fc;
   --tier-otp-text: #86dcff;
   --tier-unverified: #a09c93;
-  --tier-unverified-container: #1e1d1a;
+  --tier-unverified-container: #2e2c29;
   --tier-unverified-on-container: #e5e5e3;
-  --tier-unverified-text: #ccccca;
+  --tier-unverified-text: #d3d3d1;
 }
