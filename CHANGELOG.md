@@ -22,6 +22,25 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 2.3.0] - 2026-12-29
+
+### Added
+
+- (@bundu/ui) `app/TaskItem.astro` and `app/TaskColumn.astro`: one task as a row or a board card, and
+  the column that holds them. The states are in `@bundu/ui/app/task-state`.
+- (@bundu/ui) `app/SidePanel.astro`: a column beside the page on a desktop, a sheet on a phone.
+  `app/ActionMenu.astro`: a button with a short list of links and buttons. `app/SearchField.astro`: a
+  search box.
+- (@bundu/ui) React builds of the five at `@bundu/ui/react/mzizi-search-field`, `mzizi-task-item`,
+  `mzizi-task-column`, `mzizi-side-panel` and `mzizi-action-menu`.
+- (@bundu/ui) `styles/pattern/mzizi-workspace.css` draws them. `styles/pattern/mzizi-page.css` draws
+  `PageHeader`, `EmptyState` and `StateMessage` in an app without Tailwind.
+
+### Changed
+
+- (@bundu/ui) `registryRef` moves to registry 4.75.0. `PageHeader` and `EmptyState` name their inner
+  parts with `data-slot`; they look the same.
+
 ### Fixed — `@bundu/identity` keeps the spacing floor before its first release (2026-12-26, mzizi-registry#896)
 
 - (@bundu/identity) `identityRef` moves to `2e7ba20` (4.68.0): the profile sheet has the same extra room as `@bundu/ui` 1.5.0.
