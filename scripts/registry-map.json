@@ -450,6 +450,31 @@
       "path": "src/app/plugin-state.ts",
       "registry": "n6-pages/mzizi-plugin-state.ts"
     },
+    "order-summary": {
+      "package": "bundu-ui",
+      "path": "src/OrderSummary.astro",
+      "registry": "n2-primitives/order-summary.astro"
+    },
+    "payment-method-picker": {
+      "package": "bundu-ui",
+      "path": "src/PaymentMethodPicker.astro",
+      "registry": "n2-primitives/payment-method-picker.astro"
+    },
+    "payment-parts": {
+      "package": "bundu-ui",
+      "path": "src/payment-parts.ts",
+      "registry": "n2-primitives/payment-parts.ts"
+    },
+    "payment-receipt": {
+      "package": "bundu-ui",
+      "path": "src/PaymentReceipt.astro",
+      "registry": "n2-primitives/payment-receipt.astro"
+    },
+    "payment-status": {
+      "package": "bundu-ui",
+      "path": "src/PaymentStatus.astro",
+      "registry": "n2-primitives/payment-status.astro"
+    },
     "mzizi-trust-meter": {
       "package": "bundu-ui",
       "path": "src/MziziTrustMeter.astro",

@@ -22,6 +22,28 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 2.7.0] - 2026-12-29
+
+### Added
+
+- (@bundu/ui) The parts of a pay page or a ticket checkout: `OrderSummary.astro` (lines, fees and the
+  total), `PaymentMethodPicker.astro` (the app's own ways to pay, and a phone number where one is
+  needed), `PaymentStatus.astro` (how the payment is doing) and `PaymentReceipt.astro`. Their types and
+  states are in `@bundu/ui/payment-parts`, their React builds in `@bundu/ui/react/order-summary`,
+  `payment-method-picker`, `payment-status` and `payment-receipt`, and `mzizi-payment.css` draws them.
+  They name no provider, currency or language of their own, and need no script.
+
+### Changed
+
+- (@bundu/ui) `registryRef` moves to registry 4.81.0.
+
+### Fixed
+
+- (@bundu/ui) `money` takes a currency's minor unit from ISO 4217 and not from `Intl`, which some
+  engines give as 0 for 17 currencies that have two or three digits, among them COP, HUF, IDR, PKR and
+  SOS. Amounts in those read a hundred times too large. An app that passed whole units in one of them
+  must now pass minor units. Nothing changes for USD, ZWG, ZAR, KES, UGX or any other currency.
+
 ## [@bundu/ui 2.6.0] - 2026-12-29
 
 ### Added

@@ -45,6 +45,11 @@ export const REACT_EXPORTS = [
   "n6-pages/mzizi-chat-message.tsx",
   "n6-pages/mzizi-message-box.tsx",
   "n6-pages/mzizi-pick-list.tsx",
+  // Paying: what for, how, how it is going and the receipt.
+  "n2-primitives/order-summary.tsx",
+  "n2-primitives/payment-method-picker.tsx",
+  "n2-primitives/payment-status.tsx",
+  "n2-primitives/payment-receipt.tsx",
   // Browsing.
   "n6-pages/discover-section.tsx",
   "n6-pages/discover-result-grid.tsx",
@@ -65,9 +70,12 @@ export const REACT_EXPORTS = [
 
 /** Under components/registry/ in the registry. Used by the files above, not exported. */
 export const REACT_PARTS = [
+  "n2-primitives/app-money.tsx",
   "n2-primitives/button.tsx",
   "n2-primitives/input.tsx",
   "n2-primitives/markdown-parse.ts",
+  "n2-primitives/money.ts",
+  "n2-primitives/payment-parts.ts",
   "n2-primitives/popover.tsx",
   "n2-primitives/separator.tsx",
   "n2-primitives/sheet.tsx",
