@@ -66,12 +66,17 @@ describe("styles/react.css", () => {
       ...REACT_SOURCES.map((p) => `src/react/${p.split("/").pop()}`),
       "styles/pattern/mzizi-reading-page.css",
     ];
-    const missing = parts.flatMap((file) =>
-      [...read(`packages/bundu-ui/${file}`).matchAll(/var\((--[\w-]+)\)/g)]
+    const missing = parts.flatMap((file) => {
+      const text = read(`packages/bundu-ui/${file}`);
+      // A part that sets a property in its own styles gives it itself (app-shell's widths).
+      return [...text.matchAll(/var\((--[\w-]+)\)/g)]
         .map((m) => m[1])
-        .filter((name) => !own.test(name) && !styles.includes(`${name}:`))
-        .map((name) => `${file}: ${name}`),
-    );
+        .filter(
+          (name) =>
+            !own.test(name) && !`${styles}\n${text}`.includes(`${name}:`),
+        )
+        .map((name) => `${file}: ${name}`);
+    });
     expect(missing).toEqual([]);
   });
 

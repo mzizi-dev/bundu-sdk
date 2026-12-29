@@ -5,7 +5,7 @@
     {
       "name": "app/app-shell",
       "title": "AppShell",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "file": "app/app-shell.contract.json",
       "astro": "app-shell",
       "tsx": "app-shell",
@@ -41,7 +41,7 @@
     {
       "name": "app/side-nav",
       "title": "SideNav",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/side-nav.contract.json",
       "astro": "app-side-nav",
       "tsx": "app-side-nav",
@@ -450,6 +450,33 @@
       "file": "app/action-menu.contract.json",
       "astro": "mzizi-action-menu",
       "tsx": "mzizi-action-menu",
+      "rs": null
+    },
+    {
+      "name": "app/chat-message",
+      "title": "ChatMessage",
+      "version": "1.0.0",
+      "file": "app/chat-message.contract.json",
+      "astro": "mzizi-chat-message",
+      "tsx": "mzizi-chat-message",
+      "rs": null
+    },
+    {
+      "name": "app/message-box",
+      "title": "MessageBox",
+      "version": "1.0.0",
+      "file": "app/message-box.contract.json",
+      "astro": "mzizi-message-box",
+      "tsx": "mzizi-message-box",
+      "rs": null
+    },
+    {
+      "name": "app/pick-list",
+      "title": "PickList",
+      "version": "1.0.0",
+      "file": "app/pick-list.contract.json",
+      "astro": "mzizi-pick-list",
+      "tsx": "mzizi-pick-list",
       "rs": null
     },
     {

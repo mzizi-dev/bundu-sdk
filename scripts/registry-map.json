@@ -355,6 +355,11 @@
       "path": "src/app/BottomNav.astro",
       "registry": "n7-shell/mzizi-bottom-nav.astro"
     },
+    "mzizi-chat-message": {
+      "package": "bundu-ui",
+      "path": "src/app/ChatMessage.astro",
+      "registry": "n6-pages/mzizi-chat-message.astro"
+    },
     "mzizi-header": {
       "package": "bundu-ui",
       "path": "src/app/Header.astro",
@@ -364,6 +369,26 @@
       "package": "bundu-ui",
       "path": "src/app/identity.ts",
       "registry": "n13-identity/mzizi-identity.ts"
+    },
+    "mzizi-message-box": {
+      "package": "bundu-ui",
+      "path": "src/app/MessageBox.astro",
+      "registry": "n6-pages/mzizi-message-box.astro"
+    },
+    "mzizi-message-receipt": {
+      "package": "bundu-ui",
+      "path": "src/app/message-receipt.ts",
+      "registry": "n6-pages/mzizi-message-receipt.ts"
+    },
+    "mzizi-pick-list": {
+      "package": "bundu-ui",
+      "path": "src/app/PickList.astro",
+      "registry": "n6-pages/mzizi-pick-list.astro"
+    },
+    "mzizi-pick-list-control": {
+      "package": "bundu-ui",
+      "path": "src/app/pick-list-control.ts",
+      "registry": "n6-pages/mzizi-pick-list-control.ts"
     },
     "mzizi-profile-card": {
       "package": "bundu-ui",

@@ -113,6 +113,18 @@ const EXTRA = [
     package: "bundu-ui",
     path: "styles/pattern/mzizi-workspace.css",
   },
+  // The look of app/AppShell and SideNav for an app without Tailwind.
+  {
+    registry: "styles/pattern/mzizi-sidebar.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-sidebar.css",
+  },
+  // The look of app/ChatMessage, MessageBox and PickList.
+  {
+    registry: "styles/pattern/mzizi-chat.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-chat.css",
+  },
   // The look of app/PageHeader, EmptyState and StateMessage for an app without Tailwind.
   {
     registry: "styles/pattern/mzizi-page.css",

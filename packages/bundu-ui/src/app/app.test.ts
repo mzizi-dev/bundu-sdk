@@ -30,6 +30,9 @@ import FilterBar from "./FilterBar.astro";
 import FormField from "./FormField.astro";
 import FormLayout from "./FormLayout.astro";
 import ActionMenu from "./ActionMenu.astro";
+import ChatMessage from "./ChatMessage.astro";
+import MessageBox from "./MessageBox.astro";
+import PickList from "./PickList.astro";
 import PageHeader from "./PageHeader.astro";
 import SearchField from "./SearchField.astro";
 import SidePanel from "./SidePanel.astro";
@@ -914,7 +917,7 @@ describe("AppShell", () => {
       /<input type="checkbox" id="c-collapse" data-shell-collapse(?! checked)/,
     );
     expect(open).toMatch(
-      /<label for="c-collapse"[^>]*>[\s\S]*Collapse navigation/,
+      /<label[^>]* for="c-collapse"[^>]*>[\s\S]*Collapse navigation/,
     );
     expect(open).toContain('data-persist="pref_sidebar"');
     const shut = await render(
@@ -1031,6 +1034,40 @@ describe("UpdatePrompt", () => {
   });
 });
 
+describe("a chat", () => {
+  test("a message says who wrote it and how it is doing, in words", async () => {
+    const html = await render(ChatMessage, {
+      from: "me",
+      name: "You",
+      receipt: "failed",
+    });
+    expect(html).toContain("You");
+    expect(html).toContain("Not sent");
+  });
+
+  test("the box is a form that posts, and its list starts closed", async () => {
+    const html = await render(MessageBox, { id: "q", label: "Message" });
+    expect(html).toMatch(/<form[^>]*method="post"/);
+    const list = await render(PickList, {
+      id: "p",
+      label: "Skills",
+      field: "q",
+      trigger: "/",
+      items: [{ value: "law", label: "Zimbabwe law" }],
+    });
+    expect(list).toMatch(/role="listbox"[^>]*hidden/);
+    expect(list).toContain('data-value="law"');
+  });
+
+  test("a locked place carries its reason and no address", async () => {
+    const html = await render(SideNav, {
+      items: [{ href: "/admin", label: "Admin", locked: "Ask the owner" }],
+    });
+    expect(html).toContain("Ask the owner");
+    expect(html).not.toContain("/admin");
+  });
+});
+
 describe("tasks, search, a panel and a menu", () => {
   test("a task says its state in words and draws no checkbox without a name for it", async () => {
     const html = await render(TaskItem, { title: "Buy seed", state: "todo" });
@@ -1083,6 +1120,8 @@ describe("pure Astro", () => {
     "CommandPalette.astro",
     "UpdatePrompt.astro",
     "SidePanel.astro",
+    "MessageBox.astro",
+    "PickList.astro",
   ];
 
   test("every app component is here and imports no framework", () => {
@@ -1102,6 +1141,8 @@ describe("pure Astro", () => {
       // the update prompt, which shows nothing until a script has found a new
       // version. The side panel opens and closes
       // without one (`popover`); its script adds Escape and a press outside.
+      // The message box is a form that sends without one; its script lets Enter send. The list
+      // it opens needs one, and "/" is only a character without it.
       if (!SCRIPTED.includes(file)) expect(source, file).not.toMatch(/<script/);
     }
   });
