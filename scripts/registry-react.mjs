@@ -29,6 +29,7 @@ export const REACT_EXPORTS = [
   "n7-shell/mzizi-update-prompt.tsx",
   "n7-shell/app-switcher.tsx",
   "n7-shell/theme-toggle.tsx",
+  "n7-shell/app-notice.tsx",
   "n3-brand/app-brand-mark.tsx",
   "n3-brand/site-mineral-strip.tsx",
   // Pages to read, and rows to set things with.
