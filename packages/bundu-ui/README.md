@@ -560,6 +560,51 @@ import SettingsRow from "@bundu/ui/app/SettingsRow.astro";
 
 The site draws only the open tab's groups: read the tab from the address.
 
+### Tasks, a search box, a panel and a menu
+
+For the working pages of an app. Their look is one file, and they need no Tailwind and no React.
+Import it after your tokens. `mzizi-page.css` does the same for `PageHeader`, `EmptyState` and
+`StateMessage` in an app without Tailwind.
+
+```astro
+---
+import "@bundu/ui/styles/pattern/mzizi-workspace.css";
+import ActionMenu from "@bundu/ui/app/ActionMenu.astro";
+import SearchField from "@bundu/ui/app/SearchField.astro";
+import SidePanel from "@bundu/ui/app/SidePanel.astro";
+import TaskColumn from "@bundu/ui/app/TaskColumn.astro";
+import TaskItem from "@bundu/ui/app/TaskItem.astro";
+---
+
+<main data-slot="app-main">
+  <SearchField label="Search tasks" />
+  <TaskColumn title="To do" id="to-do">
+    <TaskItem title="Buy seed" state="todo" tick="Done: Buy seed" project="Farm">
+      <ActionMenu
+        slot="control"
+        id="task-41-menu"
+        label="Options for Buy seed"
+        items={[{ label: "Edit", icon: "pencil", value: "edit" }]}
+      />
+    </TaskItem>
+  </TaskColumn>
+  <button type="button" popovertarget="context">Context</button>
+</main>
+<SidePanel id="context" title="Context">What this chat can see.</SidePanel>
+```
+
+| Component           | What it is                                                                                                                 |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `SearchField.astro` | A search box. Other attributes go to the input                                                                             |
+| `TaskItem.astro`    | One task, `look="row"` or `look="card"`, with its state in words. `tick` names its checkbox; without it, none              |
+| `TaskColumn.astro`  | A titled list of tasks. Put several in a `data-slot="task-columns"` element to make a board                                |
+| `SidePanel.astro`   | A column beside the page on a desktop, a sheet on a phone. Any button opens it with `popovertarget`                        |
+| `ActionMenu.astro`  | A button with a short list of links and buttons. Make `id` from the record's own id; listen for a click on `[data-action]` |
+
+`TASK_STATES` and the state type are in `@bundu/ui/app/task-state`. React builds of the five are
+`@bundu/ui/react/mzizi-search-field`, `mzizi-task-item`, `mzizi-task-column`, `mzizi-side-panel`
+and `mzizi-action-menu`, and read the same stylesheet.
+
 ## Discover patterns (the Mzizi Discover Standard)
 
 One design for every public discover and browse page in the Mukoko family:

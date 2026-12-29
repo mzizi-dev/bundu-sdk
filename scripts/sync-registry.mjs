@@ -106,6 +106,19 @@ const EXTRA = [
     package: "bundu-ui",
     path: "styles/pattern/mzizi-profile.css",
   },
+  // The look of app/SearchField, TaskItem, TaskColumn, SidePanel and ActionMenu. An app that
+  // uses them imports it beside globals.css.
+  {
+    registry: "styles/pattern/mzizi-workspace.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-workspace.css",
+  },
+  // The look of app/PageHeader, EmptyState and StateMessage for an app without Tailwind.
+  {
+    registry: "styles/pattern/mzizi-page.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-page.css",
+  },
 ];
 
 const args = process.argv.slice(2);

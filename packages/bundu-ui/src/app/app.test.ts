@@ -29,7 +29,12 @@ import DetailPanel from "./DetailPanel.astro";
 import FilterBar from "./FilterBar.astro";
 import FormField from "./FormField.astro";
 import FormLayout from "./FormLayout.astro";
+import ActionMenu from "./ActionMenu.astro";
 import PageHeader from "./PageHeader.astro";
+import SearchField from "./SearchField.astro";
+import SidePanel from "./SidePanel.astro";
+import TaskColumn from "./TaskColumn.astro";
+import TaskItem from "./TaskItem.astro";
 import Pagination from "./Pagination.astro";
 import SideNav from "./SideNav.astro";
 import StateMessage from "./StateMessage.astro";
@@ -794,7 +799,9 @@ describe("EmptyState", () => {
       },
       { slots: { default: "<a href='/new'>Build your first agent</a>" } },
     );
-    expect(html).toMatch(/<h3 class="[^"]*">No agent activity yet<\/h3>/);
+    expect(html).toMatch(
+      /<h3 class="[^"]*" data-slot="empty-state-title">No agent activity yet<\/h3>/,
+    );
     expect(html).toContain("Agents appear here");
     expect(html).toContain("Build your first agent");
     expect(html).toContain("border-border");
@@ -814,7 +821,9 @@ describe("PageHeader (0.4)", () => {
       description: "Review traced activity.",
       docsHref: "https://docs.example/agents",
     });
-    expect(html).toMatch(/<h1 class="text-h5[^"]*">Agent tracing<\/h1>/);
+    expect(html).toMatch(
+      /<h1 class="text-h5[^"]*" data-slot="page-header-title">Agent tracing<\/h1>/,
+    );
     expect(html).toMatch(
       /<a href="https:\/\/docs.example\/agents"[^>]*data-slot="docs-pill">\s*View docs\s*<span class="sr-only"> for Agent tracing<\/span>/,
     );
@@ -1022,6 +1031,49 @@ describe("UpdatePrompt", () => {
   });
 });
 
+describe("tasks, search, a panel and a menu", () => {
+  test("a task says its state in words and draws no checkbox without a name for it", async () => {
+    const html = await render(TaskItem, { title: "Buy seed", state: "todo" });
+    expect(html).toContain('data-slot="mzizi-task-item"');
+    expect(html).not.toContain('type="checkbox"');
+    expect(
+      await render(TaskItem, {
+        title: "Buy seed",
+        state: "todo",
+        tick: "Done: Buy seed",
+      }),
+    ).toContain('type="checkbox"');
+  });
+
+  test("an address that would run a script is never a link", async () => {
+    const task = await render(TaskItem, {
+      title: "Buy seed",
+      state: "todo",
+      href: "javascript:alert(1)",
+    });
+    const menu = await render(ActionMenu, {
+      id: "m",
+      label: "More",
+      items: [{ label: "Open", href: "javascript:alert(1)" }],
+    });
+    expect(task + menu).not.toContain("javascript:");
+  });
+
+  test("a column, a search box and a panel name themselves", async () => {
+    expect(await render(TaskColumn, { title: "To do", id: "to-do" })).toContain(
+      "To do",
+    );
+    const search = await render(SearchField, {
+      label: "Search tasks",
+      id: "find",
+    });
+    expect(search).toContain("Search tasks");
+    expect(search).toMatch(/<input[^>]*id="find"/);
+    const panel = await render(SidePanel, { title: "Context", id: "context" });
+    expect(panel).toMatch(/<aside[^>]*id="context"[^>]*popover="manual"/);
+  });
+});
+
 describe("pure Astro", () => {
   const dir = new URL(".", import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith(".astro"));
@@ -1030,6 +1082,7 @@ describe("pure Astro", () => {
     "AppShell.astro",
     "CommandPalette.astro",
     "UpdatePrompt.astro",
+    "SidePanel.astro",
   ];
 
   test("every app component is here and imports no framework", () => {
@@ -1047,7 +1100,8 @@ describe("pure Astro", () => {
       // command palette (the shortcut, live filtering) and the header (its line
       // once the page scrolls) carry a script, and all work without it. So does
       // the update prompt, which shows nothing until a script has found a new
-      // version.
+      // version. The side panel opens and closes
+      // without one (`popover`); its script adds Escape and a press outside.
       if (!SCRIPTED.includes(file)) expect(source, file).not.toMatch(/<script/);
     }
   });

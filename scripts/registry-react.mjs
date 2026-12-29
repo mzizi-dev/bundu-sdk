@@ -32,6 +32,12 @@ export const REACT_EXPORTS = [
   // Pages to read, and rows to set things with.
   "n6-pages/mzizi-reading-page.tsx",
   "n2-primitives/settings-layout.tsx",
+  // Work: a search box, tasks, a panel beside the page and a menu.
+  "n6-pages/mzizi-search-field.tsx",
+  "n6-pages/mzizi-task-item.tsx",
+  "n6-pages/mzizi-task-column.tsx",
+  "n6-pages/mzizi-side-panel.tsx",
+  "n6-pages/mzizi-action-menu.tsx",
   // Browsing.
   "n6-pages/discover-section.tsx",
   "n6-pages/discover-result-grid.tsx",
@@ -54,6 +60,7 @@ export const REACT_EXPORTS = [
 export const REACT_PARTS = [
   "n2-primitives/button.tsx",
   "n2-primitives/input.tsx",
+  "n2-primitives/markdown-parse.ts",
   "n2-primitives/popover.tsx",
   "n2-primitives/separator.tsx",
   "n2-primitives/sheet.tsx",
@@ -68,6 +75,7 @@ export const REACT_PARTS = [
   "n3-brand/mzizi-harness.tsx",
   "n3-brand/mzizi-trust-tier-data.ts",
   "n3-brand/mzizi-trust-tiers.ts",
+  "n6-pages/mzizi-task-state.ts",
 ];
 
 export const REACT_SOURCES = [...REACT_EXPORTS, ...REACT_PARTS];

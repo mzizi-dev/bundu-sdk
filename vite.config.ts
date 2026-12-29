@@ -78,6 +78,8 @@ export default defineConfig({
       "packages/bundu-ui/src/app/identity.ts",
       "packages/bundu-ui/styles/pattern/floor.css",
       "packages/bundu-ui/styles/pattern/mzizi-profile.css",
+      "packages/bundu-ui/styles/pattern/mzizi-workspace.css",
+      "packages/bundu-ui/styles/pattern/mzizi-page.css",
       "packages/bundu-ui/styles/pattern/mzizi-shell.css",
       "packages/bundu-ui/styles/pattern/mzizi-theme.css",
     ],

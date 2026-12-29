@@ -345,6 +345,11 @@
       "path": "src/money.ts",
       "registry": "n2-primitives/money.ts"
     },
+    "mzizi-action-menu": {
+      "package": "bundu-ui",
+      "path": "src/app/ActionMenu.astro",
+      "registry": "n6-pages/mzizi-action-menu.astro"
+    },
     "mzizi-bottom-nav": {
       "package": "bundu-ui",
       "path": "src/app/BottomNav.astro",
@@ -375,6 +380,11 @@
       "path": "src/app/ProfileTabs.astro",
       "registry": "n13-identity/mzizi-profile-tabs.astro"
     },
+    "mzizi-search-field": {
+      "package": "bundu-ui",
+      "path": "src/app/SearchField.astro",
+      "registry": "n6-pages/mzizi-search-field.astro"
+    },
     "mzizi-settings-group": {
       "package": "bundu-ui",
       "path": "src/app/SettingsGroup.astro",
@@ -384,6 +394,26 @@
       "package": "bundu-ui",
       "path": "src/app/SettingsRow.astro",
       "registry": "n13-identity/mzizi-settings-row.astro"
+    },
+    "mzizi-side-panel": {
+      "package": "bundu-ui",
+      "path": "src/app/SidePanel.astro",
+      "registry": "n6-pages/mzizi-side-panel.astro"
+    },
+    "mzizi-task-column": {
+      "package": "bundu-ui",
+      "path": "src/app/TaskColumn.astro",
+      "registry": "n6-pages/mzizi-task-column.astro"
+    },
+    "mzizi-task-item": {
+      "package": "bundu-ui",
+      "path": "src/app/TaskItem.astro",
+      "registry": "n6-pages/mzizi-task-item.astro"
+    },
+    "mzizi-task-state": {
+      "package": "bundu-ui",
+      "path": "src/app/task-state.ts",
+      "registry": "n6-pages/mzizi-task-state.ts"
     },
     "mzizi-trust-meter": {
       "package": "bundu-ui",
@@ -409,6 +439,11 @@
       "package": "bundu-ui",
       "path": "src/NativeSelect.astro",
       "registry": "n2-primitives/native-select.astro"
+    },
+    "project-icons": {
+      "package": "bundu-ui",
+      "path": "src/project-icons.ts",
+      "registry": "n2-primitives/project-icons.ts"
     },
     "qr-code": {
       "package": "bundu-ui",
@@ -594,11 +629,6 @@
       "package": "bundu-ui",
       "path": "src/Icon.astro",
       "registry": "n2-primitives/site-icon.astro"
-    },
-    "project-icons": {
-      "package": "bundu-ui",
-      "path": "src/project-icons.ts",
-      "registry": "n2-primitives/project-icons.ts"
     },
     "site-icons": {
       "package": "bundu-ui",
