@@ -89,6 +89,10 @@ function buildModel(canon) {
     // merges it in from palette.source.ts, the named on-disk source of truth.
     onContainerLight: m.onContainerLight,
     onContainerDark: m.onContainerDark,
+    // The shade for words and small icons in the mineral's colour: readable on
+    // the page in both themes, where the plain colour is not always.
+    textLight: m.textLight,
+    textDark: m.textDark,
     origin: m.origin,
     symbolism: m.symbolism,
     usage: m.usage,
@@ -228,6 +232,13 @@ function declarations(m) {
       `--color-${x.name}-on-container`,
       lit(x.onContainerLight),
       lit(x.onContainerDark),
+    );
+    push(
+      "minerals",
+      `--color-${x.name}-text`,
+      lit(x.textLight),
+      lit(x.textDark),
+      "For words and small icons",
     );
     push(
       "minerals",
@@ -762,6 +773,7 @@ function emitThemeCss(pkg, m) {
     push(`  --color-${x.name}: ${norm(x.light)};`);
     push(`  --color-${x.name}-container: ${norm(x.containerLight)};`);
     push(`  --color-${x.name}-on-container: ${norm(x.onContainerLight)};`);
+    push(`  --color-${x.name}-text: ${norm(x.textLight)};`);
     push(`  --color-${x.name}-brand: ${norm(x.brand)};`);
     push(`  --color-${x.name}-on-brand: ${norm(x.onBrand)};`);
   }
@@ -1269,7 +1281,7 @@ function emitPaletteModule(pkg, m) {
   lines.push("export const colors = {");
   lines.push("  /* Seven African Minerals. */");
   for (const x of m.minerals)
-    lines.push(entry(x.name, ["container", "on-container"]));
+    lines.push(entry(x.name, ["container", "on-container", "text"]));
   lines.push("");
   lines.push(
     "  /* Seven heritage tones. NOTE: `indigo` shadows Tailwind's built-in",

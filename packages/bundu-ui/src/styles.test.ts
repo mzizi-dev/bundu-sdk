@@ -466,3 +466,27 @@ describe.each([
     expect(used.filter((name) => !defined.has(name))).toEqual([]);
   });
 });
+
+describe("text shades", () => {
+  it("every text shade a component uses is a colour the theme declares", () => {
+    const root = new URL("./", import.meta.url);
+    const theme = readFileSync(
+      new URL("../styles/theme.css", import.meta.url),
+      "utf8",
+    );
+    const used = new Set<string>();
+    for (const file of readdirSync(root, { recursive: true }) as string[]) {
+      if (!/\.(astro|tsx|ts)$/.test(file) || file.includes(".test.")) continue;
+      const source = readFileSync(new URL(file, root), "utf8");
+      for (const [, name] of source.matchAll(
+        /\b(?:text|fill|stroke|bg|border)-([a-z]+-text)(?![\w-])/g,
+      ))
+        used.add(name);
+    }
+    expect(used.size).toBeGreaterThan(4);
+    const missing = [...used].filter(
+      (name) => !theme.includes(`--color-${name}:`),
+    );
+    expect(missing).toEqual([]);
+  });
+});

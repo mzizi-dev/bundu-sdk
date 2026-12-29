@@ -593,13 +593,13 @@ import TaskItem from "@bundu/ui/app/TaskItem.astro";
 <SidePanel id="context" title="Context">What this chat can see.</SidePanel>
 ```
 
-| Component           | What it is                                                                                                                 |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `SearchField.astro` | A search box. Other attributes go to the input                                                                             |
-| `TaskItem.astro`    | One task, `look="row"` or `look="card"`, with its state in words. `tick` names its checkbox; without it, none              |
-| `TaskColumn.astro`  | A titled list of tasks. Put several in a `data-slot="task-columns"` element to make a board                                |
-| `SidePanel.astro`   | A column beside the page on a desktop, a sheet on a phone. Any button opens it with `popovertarget`                        |
-| `ActionMenu.astro`  | A button with a short list of links and buttons. Make `id` from the record's own id; listen for a click on `[data-action]` |
+| Component           | What it is                                                                                                                               |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `SearchField.astro` | A search box. Other attributes go to the input                                                                                           |
+| `TaskItem.astro`    | One task, `look="row"` or `look="card"`, with its state in words. `tick` names its checkbox; without it, none                            |
+| `TaskColumn.astro`  | A titled list of tasks. Put several in a `data-slot="task-columns"` element to make a board                                              |
+| `SidePanel.astro`   | A column beside the page on a desktop, a sheet on a phone. Any button opens it with `popovertarget`; `wideLabel` adds one that widens it |
+| `ActionMenu.astro`  | A button with a short list of links and buttons. Make `id` from the record's own id; listen for a click on `[data-action]`               |
 
 `TASK_STATES` and the state type are in `@bundu/ui/app/task-state`. React builds of the five are
 `@bundu/ui/react/mzizi-search-field`, `mzizi-task-item`, `mzizi-task-column`, `mzizi-side-panel`

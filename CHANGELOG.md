@@ -22,6 +22,32 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 2.5.0] - 2026-12-29
+
+### Added
+
+- (@bundu/ui) `SidePanel` takes `wideLabel`: it draws a button that makes the panel wider on a desktop.
+- (@bundu/ui) `PageHeader` takes `titleId`, so a section can be named by the title.
+- (@bundu/ui) Each mineral has a text shade, `--color-<mineral>-text` (`text-cobalt-text` and so on), for
+  words and small icons. `styles/theme.css`, `styles/tokens.css` and the Tailwind v3 preset carry it.
+- (@bundu/ui) `EmptyState`, `StateMessage` and `Alert` take `look="plain"`, with no edge or fill, for
+  standing inside a card.
+
+### Changed
+
+- (@bundu/ui) `registryRef` moves to registry 4.79.0.
+- (@bundu/ui) A side panel shown as a sheet on a phone takes the page under it out of reach of keys and
+  screen readers until it closes. Notices, menus and dialogs stay in reach.
+- (@bundu/ui) `ActionMenu` shows its `label` at the top of the sheet on a phone.
+- (@bundu/ui) `mzizi-workspace.css` and `mzizi-chat.css` dim the page with `--scrim`. An app with its own
+  token file adds it.
+
+### Fixed
+
+- (@bundu/ui) Words and small icons in a colour use its text shade, readable in light and dark:
+  `StatusBadge`, `MziziTrustMeter`.
+- (@bundu/ui) The button on a task card stands on the title's line.
+
 ## [@bundu/ui 2.4.0] - 2026-12-29
 
 ### Added

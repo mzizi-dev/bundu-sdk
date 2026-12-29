@@ -13,36 +13,43 @@ export const colors = {
     DEFAULT: "var(--color-cobalt)",
     container: "var(--color-cobalt-container)",
     "on-container": "var(--color-cobalt-on-container)",
+    text: "var(--color-cobalt-text)",
   },
   tanzanite: {
     DEFAULT: "var(--color-tanzanite)",
     container: "var(--color-tanzanite-container)",
     "on-container": "var(--color-tanzanite-on-container)",
+    text: "var(--color-tanzanite-text)",
   },
   malachite: {
     DEFAULT: "var(--color-malachite)",
     container: "var(--color-malachite-container)",
     "on-container": "var(--color-malachite-on-container)",
+    text: "var(--color-malachite-text)",
   },
   gold: {
     DEFAULT: "var(--color-gold)",
     container: "var(--color-gold-container)",
     "on-container": "var(--color-gold-on-container)",
+    text: "var(--color-gold-text)",
   },
   terracotta: {
     DEFAULT: "var(--color-terracotta)",
     container: "var(--color-terracotta-container)",
     "on-container": "var(--color-terracotta-on-container)",
+    text: "var(--color-terracotta-text)",
   },
   sodalite: {
     DEFAULT: "var(--color-sodalite)",
     container: "var(--color-sodalite-container)",
     "on-container": "var(--color-sodalite-on-container)",
+    text: "var(--color-sodalite-text)",
   },
   copper: {
     DEFAULT: "var(--color-copper)",
     container: "var(--color-copper-container)",
     "on-container": "var(--color-copper-on-container)",
+    text: "var(--color-copper-text)",
   },
 
   /* Seven heritage tones. NOTE: `indigo` shadows Tailwind's built-in
