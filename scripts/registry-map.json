@@ -640,10 +640,20 @@
       "path": "src/flash.ts",
       "registry": "n4-safety/server-flash.ts"
     },
+    "server-m2m": {
+      "package": "bundu-server",
+      "path": "src/m2m.ts",
+      "registry": "n4-safety/server-m2m.ts"
+    },
     "server-origin": {
       "package": "bundu-server",
       "path": "src/origin.ts",
       "registry": "n4-safety/server-origin.ts"
+    },
+    "server-problem": {
+      "package": "bundu-server",
+      "path": "src/problem.ts",
+      "registry": "n4-safety/server-problem.ts"
     },
     "server-redirect": {
       "package": "bundu-server",
