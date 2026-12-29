@@ -173,8 +173,6 @@ ${variants.join("\n")}
 
 @theme inline {
 ${SIDEBAR.map((n) => `  --color-${n}: var(--${n});`).join("\n")}
-  /* --color-gold is already the gold that reads as text in both themes. */
-  --color-gold-text: var(--color-gold);
 }
 
 :root,

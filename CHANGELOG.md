@@ -28,6 +28,8 @@ Versions published before then are not renumbered.
 
 - (@bundu/ui) `SidePanel` takes `wideLabel`: it draws a button that makes the panel wider on a desktop.
 - (@bundu/ui) `PageHeader` takes `titleId`, so a section can be named by the title.
+- (@bundu/ui) Each mineral has a text shade, `--color-<mineral>-text` (`text-cobalt-text` and so on), for
+  words and small icons. `styles/theme.css`, `styles/tokens.css` and the Tailwind v3 preset carry it.
 - (@bundu/ui) `EmptyState`, `StateMessage` and `Alert` take `look="plain"`, with no edge or fill, for
   standing inside a card.
 
