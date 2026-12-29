@@ -30,6 +30,8 @@ import FilterBar from "./FilterBar.astro";
 import FormField from "./FormField.astro";
 import FormLayout from "./FormLayout.astro";
 import ActionMenu from "./ActionMenu.astro";
+import CopyButton from "./CopyButton.astro";
+import IconPicker from "./IconPicker.astro";
 import ChatMessage from "./ChatMessage.astro";
 import MessageBox from "./MessageBox.astro";
 import PickList from "./PickList.astro";
@@ -1141,6 +1143,43 @@ describe("tasks, search, a panel and a menu", () => {
   });
 });
 
+describe("choosing an icon, and copying", () => {
+  test("an icon and its colour post with their form", async () => {
+    const html = await render(IconPicker, {
+      name: "channel",
+      icon: "agriculture",
+    });
+    expect(html).toMatch(
+      /<input[^>]*name="channel-icon"[^>]*value="agriculture"[^>]*checked/,
+    );
+    expect(html).toMatch(/<input[^>]*name="channel-tone"[^>]*checked/);
+  });
+
+  test("a copy button waits for its script", async () => {
+    const html = await render(CopyButton, {
+      target: "secret",
+      label: "Copy client secret",
+    });
+    expect(html).toMatch(/<span[^>]*data-target="secret"[^>]* hidden/);
+    expect(html).toContain('role="status"');
+  });
+
+  test("several of a set can be ticked", async () => {
+    const html = await render(FormField, {
+      name: "days",
+      label: "Days open",
+      as: "checkbox-group",
+      values: ["sat"],
+      options: [
+        { value: "sat", label: "Saturday", hint: "Until noon" },
+        { value: "sun", label: "Sunday" },
+      ],
+    });
+    expect(html.match(/type="checkbox"/g)).toHaveLength(2);
+    expect(html.match(/ checked/g)).toHaveLength(1);
+  });
+});
+
 describe("pure Astro", () => {
   const dir = new URL(".", import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith(".astro"));
@@ -1150,6 +1189,7 @@ describe("pure Astro", () => {
     "CommandPalette.astro",
     "UpdatePrompt.astro",
     "SidePanel.astro",
+    "CopyButton.astro",
     "MessageBox.astro",
     "PickList.astro",
   ];

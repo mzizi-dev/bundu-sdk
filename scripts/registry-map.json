@@ -365,6 +365,16 @@
       "path": "src/app/ChatMessage.astro",
       "registry": "n6-pages/mzizi-chat-message.astro"
     },
+    "mzizi-copy-button": {
+      "package": "bundu-ui",
+      "path": "src/app/CopyButton.astro",
+      "registry": "n6-pages/mzizi-copy-button.astro"
+    },
+    "mzizi-icon-picker": {
+      "package": "bundu-ui",
+      "path": "src/app/IconPicker.astro",
+      "registry": "n6-pages/mzizi-icon-picker.astro"
+    },
     "mzizi-header": {
       "package": "bundu-ui",
       "path": "src/app/Header.astro",

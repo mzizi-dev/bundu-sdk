@@ -602,11 +602,15 @@ import TaskItem from "@bundu/ui/app/TaskItem.astro";
 | `PluginItem.astro`  | One plugin, with its state in words and one button to connect, sign in or disconnect. Listen for a click on `[data-slot="plugin-action"]`, or make it a link with `actionHref` |
 | `SidePanel.astro`   | A column beside the page on a desktop, a sheet on a phone. Any button opens it with `popovertarget`; `wideLabel` adds one that widens it                                       |
 | `ActionMenu.astro`  | A button with a short list of links and buttons. Make `id` from the record's own id; listen for a click on `[data-action]`                                                     |
+| `IconPicker.astro`  | The icon and colour of a channel or a project. Posts `<name>-icon` and `<name>-tone`                                                                                           |
+| `CopyButton.astro`  | Copies the text of the element whose id is `target`. Hidden until its script runs                                                                                              |
 
 `TASK_STATES` and the state type are in `@bundu/ui/app/task-state`, and `PLUGIN_STATES` in
-`@bundu/ui/app/plugin-state`. React builds of the six are `@bundu/ui/react/mzizi-search-field`,
-`mzizi-task-item`, `mzizi-task-column`, `mzizi-plugin-item`, `mzizi-side-panel` and
-`mzizi-action-menu`, and read the same stylesheet.
+`@bundu/ui/app/plugin-state`. React builds of the eight are `@bundu/ui/react/mzizi-search-field`,
+`mzizi-task-item`, `mzizi-task-column`, `mzizi-plugin-item`, `mzizi-side-panel`,
+`mzizi-action-menu`, `mzizi-icon-picker` and `mzizi-copy-button`, and read the same stylesheet.
+
+A search box with `reveal` is a round button until it is used, for the heading of a sidebar.
 
 ### A chat
 
