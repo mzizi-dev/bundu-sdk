@@ -22,6 +22,10 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Changed
+
+- Registry CI now verifies the existing @bundu/server M2M and problem-response helpers against the pinned Mzizi sources and rejects new unmapped server implementations. No published runtime source changes. Refs #225.
+
 ## [@bundu/ui 2.11.0] - 2026-12-29
 
 Built from mzizi-registry 4.85.0. Follow-up to mzizi-registry#943 and mzizi-registry#948.

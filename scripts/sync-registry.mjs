@@ -59,6 +59,7 @@ import {
 import { toPackage } from "./registry-imports.mjs";
 import { REACT_SOURCES, reactCss, toReact } from "./registry-react.mjs";
 import { fetchRetry } from "./fetch-retry.mjs";
+import { requiresRegistrySource } from "./registry-provenance.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PACKAGES = {
@@ -301,7 +302,9 @@ for (const { file, body, at = ref } of outputs) {
   }
 }
 
-// No hand-authored component source: every .astro in a package is mapped.
+// No hand-authored reusable source: mapped Astro, server and identity sources
+// must have a canonical origin. Package entry points and tracked legacy
+// exceptions are handled by registry-provenance.mjs.
 //
 // One exception, by owner decision (2026-11-17, "It all should be bundled
 // into the Bundu/ui package"): `src/starlight/` is the Starlight docs shell
@@ -315,14 +318,18 @@ function walk(dir) {
     d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)],
   );
 }
-for (const pkg of Object.values(PACKAGES)) {
+for (const [name, pkg] of Object.entries(PACKAGES)) {
   const src = join(pkg, "src");
   if (!existsSync(src)) continue;
   for (const file of walk(src)) {
     const exempt = NOT_FROM_REGISTRY.some((dir) =>
       relative(ROOT, file).startsWith(`${dir}/`),
     );
-    if (file.endsWith(".astro") && !mapped.has(file) && !exempt) {
+    if (
+      requiresRegistrySource(name, relative(pkg, file)) &&
+      !mapped.has(file) &&
+      !exempt
+    ) {
       console.error(
         `unmapped: ${relative(ROOT, file)} is not built from the registry. Move it to mzizi-registry and add it to scripts/registry-map.json.`,
       );
