@@ -37,6 +37,7 @@ export const REACT_EXPORTS = [
   // Work: a search box, tasks, a panel beside the page and a menu.
   "n6-pages/mzizi-search-field.tsx",
   "n6-pages/mzizi-task-item.tsx",
+  "n6-pages/mzizi-plugin-item.tsx",
   "n6-pages/mzizi-task-column.tsx",
   "n6-pages/mzizi-side-panel.tsx",
   "n6-pages/mzizi-action-menu.tsx",
@@ -84,6 +85,7 @@ export const REACT_PARTS = [
   "n6-pages/mzizi-message-receipt.ts",
   "n6-pages/mzizi-pick-list-control.ts",
   "n6-pages/mzizi-task-state.ts",
+  "n6-pages/mzizi-plugin-state.ts",
   "n7-shell/app-nav.ts",
 ];
 

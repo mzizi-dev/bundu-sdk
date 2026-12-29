@@ -22,6 +22,23 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 2.6.0] - 2026-12-29
+
+### Added
+
+- (@bundu/ui) `app/PluginItem.astro` and `react/mzizi-plugin-item`: one plugin or outside service as a
+  row, with its state in words and a picture and one button to connect, sign in or disconnect. The six
+  states are in `@bundu/ui/app/plugin-state`. `mzizi-workspace.css` draws it.
+
+### Changed
+
+- (@bundu/ui) `registryRef` moves to registry 4.80.0.
+
+### Fixed
+
+- (@bundu/ui) The Markdown reader takes a very long line in time that follows its length. What it draws
+  is the same.
+
 ## [@bundu/ui 2.5.0] - 2026-12-29
 
 ### Added

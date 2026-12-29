@@ -106,7 +106,7 @@ const EXTRA = [
     package: "bundu-ui",
     path: "styles/pattern/mzizi-profile.css",
   },
-  // The look of app/SearchField, TaskItem, TaskColumn, SidePanel and ActionMenu. An app that
+  // The look of app/SearchField, TaskItem, TaskColumn, PluginItem, SidePanel and ActionMenu. An app that
   // uses them imports it beside globals.css.
   {
     registry: "styles/pattern/mzizi-workspace.css",

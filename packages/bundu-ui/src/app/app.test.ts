@@ -37,6 +37,7 @@ import PageHeader from "./PageHeader.astro";
 import SearchField from "./SearchField.astro";
 import SidePanel from "./SidePanel.astro";
 import TaskColumn from "./TaskColumn.astro";
+import PluginItem from "./PluginItem.astro";
 import TaskItem from "./TaskItem.astro";
 import Pagination from "./Pagination.astro";
 import SideNav from "./SideNav.astro";
@@ -1080,6 +1081,21 @@ describe("tasks, search, a panel and a menu", () => {
         tick: "Done: Buy seed",
       }),
     ).toContain('type="checkbox"');
+  });
+
+  test("a plugin says its state in words, and its button says which plugin", async () => {
+    const html = await render(PluginItem, {
+      name: "Kweli",
+      state: "reconnect",
+      action: "Sign in",
+      actionHref: "/sign-in",
+    });
+    expect(html).toContain("Signed out");
+    expect(html).toContain('aria-label="Sign in: Kweli"');
+    expect(html).toContain('href="/sign-in"');
+    const listed = await render(PluginItem, { name: "Kweli" });
+    expect(listed).not.toContain('data-slot="plugin-state"');
+    expect(listed).not.toContain("<button");
   });
 
   test("an address that would run a script is never a link", async () => {

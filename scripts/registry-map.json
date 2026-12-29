@@ -440,6 +440,16 @@
       "path": "src/app/task-state.ts",
       "registry": "n6-pages/mzizi-task-state.ts"
     },
+    "mzizi-plugin-item": {
+      "package": "bundu-ui",
+      "path": "src/app/PluginItem.astro",
+      "registry": "n6-pages/mzizi-plugin-item.astro"
+    },
+    "mzizi-plugin-state": {
+      "package": "bundu-ui",
+      "path": "src/app/plugin-state.ts",
+      "registry": "n6-pages/mzizi-plugin-state.ts"
+    },
     "mzizi-trust-meter": {
       "package": "bundu-ui",
       "path": "src/MziziTrustMeter.astro",
