@@ -54,7 +54,10 @@ export default defineConfig({
     // (scripts/registry-map.json) and held byte for byte by `registry:check`.
     // vite-plus 1.11.1 is the first version that formats .astro files.
     // src/starlight is written here, so it is formatted.
+    // app/nav.ts (registry n7-shell/app-nav.ts) has six lines over 80
+    // columns from 4.84.0. Drop it once the registry wraps them.
     ignorePatterns: [
+      "packages/bundu-ui/src/app/nav.ts",
       "packages/bundu-ui/src/*.astro",
       "packages/bundu-ui/src/{app,discover}/**/*.astro",
       // Everything @bundu/identity syncs from the registry (`pnpm registry:sync`).

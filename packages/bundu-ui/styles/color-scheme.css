@@ -212,6 +212,13 @@
     --heritage-river: var(--color-river);
     --heritage-hematite: var(--color-hematite);
     --heritage-kalahari: var(--color-kalahari);
+    --mineral-cobalt-text: var(--color-cobalt-text);
+    --mineral-tanzanite-text: var(--color-tanzanite-text);
+    --mineral-malachite-text: var(--color-malachite-text);
+    --mineral-gold-text: var(--color-gold-text);
+    --mineral-terracotta-text: var(--color-terracotta-text);
+    --mineral-sodalite-text: var(--color-sodalite-text);
+    --mineral-copper-text: var(--color-copper-text);
 
     /* === Registry roles (mzizi-registry lib/tokens/roles.source.ts): what a
        component names — --status-* tones, --tier-* verification tiers, chart and

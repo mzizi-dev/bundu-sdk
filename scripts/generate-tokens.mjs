@@ -479,6 +479,17 @@ function declarations(m) {
     );
   }
 
+  // The registry's own name for a mineral's text shade: its stylesheets
+  // (styles/pattern/mzizi-workspace.css) read --mineral-<name>-text.
+  for (const x of m.minerals) {
+    push(
+      "legacy",
+      `--mineral-${x.name}-text`,
+      v(`--color-${x.name}-text`),
+      v(`--color-${x.name}-text`),
+    );
+  }
+
   /* --- registry roles ---------------------------------------------- */
   // Every colour role the registry declares (lib/tokens/roles.source.ts) that
   // the sections above do not already declare: the status tones, the

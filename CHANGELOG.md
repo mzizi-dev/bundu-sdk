@@ -40,6 +40,7 @@ Versions published before then are not renumbered.
 - (@bundu/ui) With `drawer="slide"` there is no second close button at the foot of the menu. Give
   `app/Header.astro` the same `drawer`, so that its button is named for both.
 - (@bundu/ui) `app/TabNav.astro` reads a count with the view's name.
+- (@bundu/ui) `styles/tokens.css` also names each mineral's text shade as the registry does (`--mineral-cobalt-text`).
 - (@bundu/ui) `registryRef` moves to registry 4.84.0.
 
 ## [@bundu/ui 2.9.0] - 2026-12-29
