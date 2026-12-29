@@ -42,6 +42,8 @@ export const REACT_EXPORTS = [
   "n6-pages/mzizi-task-column.tsx",
   "n6-pages/mzizi-side-panel.tsx",
   "n6-pages/mzizi-action-menu.tsx",
+  "n6-pages/mzizi-icon-picker.tsx",
+  "n6-pages/mzizi-copy-button.tsx",
   // A chat: a message, the box it is written in and the list "/" opens.
   "n6-pages/mzizi-chat-message.tsx",
   "n6-pages/mzizi-message-box.tsx",
@@ -78,6 +80,7 @@ export const REACT_PARTS = [
   "n2-primitives/money.ts",
   "n2-primitives/payment-parts.ts",
   "n2-primitives/popover.tsx",
+  "n2-primitives/project-icons.ts",
   "n2-primitives/separator.tsx",
   "n2-primitives/sheet.tsx",
   "n2-primitives/site-icon.tsx",

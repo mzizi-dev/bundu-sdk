@@ -22,6 +22,27 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 2.10.0] - 2026-12-29
+
+### Added
+
+- (@bundu/ui) `app/AppShell.astro` and `react/app-shell` with `drawer="slide"`: one button opens and closes
+  the side menu, and a swipe to the left closes it. `sidebarWidth="quarter"` gives it a quarter of a
+  desktop, and the `sidebar-actions` slot (`sidebarActions`) holds a small button beside the workspace.
+- (@bundu/ui) `app/SearchField.astro` and `react/mzizi-search-field` take `reveal`: a round button until used.
+- (@bundu/ui) `react/mzizi-sidebar` takes `nested="fold"`: a button shows and hides a place's own pages.
+- (@bundu/ui) `app/IconPicker.astro` and `react/mzizi-icon-picker`: the icon and colour of a channel or a project.
+- (@bundu/ui) `app/CopyButton.astro` and `react/mzizi-copy-button`: copies the text of an element on the page.
+- (@bundu/ui) `app/FormField.astro` takes `as="checkbox-group"`, a `hint` on a choice, and `columns`.
+
+### Changed
+
+- (@bundu/ui) With `drawer="slide"` there is no second close button at the foot of the menu. Give
+  `app/Header.astro` the same `drawer`, so that its button is named for both.
+- (@bundu/ui) `app/TabNav.astro` reads a count with the view's name.
+- (@bundu/ui) `styles/tokens.css` also names each mineral's text shade as the registry does (`--mineral-cobalt-text`).
+- (@bundu/ui) `registryRef` moves to registry 4.84.0.
+
 ## [@bundu/ui 2.9.0] - 2026-12-29
 
 ### Added
