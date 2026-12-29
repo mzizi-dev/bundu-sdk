@@ -49,8 +49,10 @@ import { fileURLToPath } from "node:url";
 import { safeRef } from "./contract-paths.mjs";
 import { densityCss } from "./registry-density.mjs";
 import {
+  APPS_SOURCE,
   IDENTITY_SOURCES,
   IDENTITY_STYLES,
+  buildApps,
   toIdentity,
   withBunduUi,
 } from "./registry-identity.mjs";
@@ -217,6 +219,18 @@ for (const path of IDENTITY_SOURCES) {
     at: identityRef,
   });
 }
+outputs.push({
+  file: dest("bundu-identity", "src/registry/bundu-apps.ts"),
+  body: buildApps(
+    await read(
+      `components/registry/${APPS_SOURCE}`,
+      false,
+      identityRef,
+      identityFrom ?? from,
+    ),
+  ),
+  at: identityRef,
+});
 for (const name of IDENTITY_STYLES) {
   const body = await read(
     `styles/pattern/${name}`,

@@ -45,6 +45,12 @@ developed by Nyuchi. This package is not Mzizi itself.
   <MarkdownRenderer content={post.body} headingBase={2} />
   ```
 
+- **Icons and colours for a project** — `@bundu/ui/project-icons`: `PROJECT_ICONS`, 40 subjects
+  with an `id`, a name, an `icon` for `Icon` and a `tone`, and `PROJECT_TONES`, the five colours to
+  choose from. Store the `id` and the `tone`, and draw the folder icon for an `id` that
+  `projectIcon()` does not know. A script that draws an icon takes its path from `ICON_PATHS` in
+  `@bundu/ui/icons`.
+
 - **shadcn CVA + `cn()` React primitives** — `Button`, `Card`, `Badge`, `Input`,
   `Textarea`, `Select`, `Label`, `Alert`, `Avatar`, `Separator`, `Skeleton`, `Switch`,
   `Checkbox`, `Tabs`, `Tooltip`.

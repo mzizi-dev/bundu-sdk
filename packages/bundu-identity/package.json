@@ -1,6 +1,6 @@
 {
   "name": "@bundu/identity",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A person's own Profile and Settings pages for Bundu Ecosystem apps, built from the Identity node of the Mzizi design system: the profile card, the tabs, and the parts inside them (interests, activities, appearance, devices, organizations, addresses, your other apps), with the plain rules behind them. It holds no sign-in and stores nothing: the app passes a person's details in and is told what they changed.",
   "type": "module",
   "license": "MIT",

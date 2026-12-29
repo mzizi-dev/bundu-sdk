@@ -18,12 +18,37 @@ export const IDENTITY_SOURCES = [
   "n13-identity/mzizi-profile-card.tsx",
   "n13-identity/mzizi-profile-tabs.tsx",
   "n13-identity/mzizi-profile-parts.tsx",
+  "n13-identity/mzizi-profile-words.tsx",
+  "n2-primitives/settings-layout.tsx",
+  "n2-primitives/switch.tsx",
   "n2-primitives/button.tsx",
   "n2-primitives/input.tsx",
   "n2-primitives/ui-variants.ts",
   "n2-primitives/utils.ts",
   "n1-tokens/mzizi-icons.tsx",
 ];
+
+/** The registry file that holds the list of Bundu apps, with the footer that shows it. */
+export const APPS_SOURCE = "n7-shell/mzizi-footer.tsx";
+
+/**
+ * src/registry/bundu-apps.ts: the list of apps that `AppList` draws, taken out of the footer's
+ * file so that the package does not carry the footer. It is everything from the list's own
+ * comment to the footer's first type, and the icons that part names.
+ */
+export function buildApps(footer) {
+  const from = footer.indexOf("/*\n * The one list of Bundu apps");
+  const to = footer.indexOf("export interface FooterLink");
+  if (from === -1 || to < from)
+    throw new Error(
+      `${APPS_SOURCE}: the list of Bundu apps is not where buildApps looks`,
+    );
+  const list = footer.slice(from, to).trimEnd();
+  const icons = [
+    ...new Set([...list.matchAll(/^\s*icon: (\w+),$/gm)].map((m) => m[1])),
+  ].sort();
+  return `import {\n${icons.map((name) => `  ${name},\n`).join("")}  type LucideIcon,\n} from "./mzizi-icons.js"\n\n${list}\n`;
+}
 
 /** Under styles/pattern/ in the registry. */
 export const IDENTITY_STYLES = [

@@ -74,6 +74,7 @@ export default defineConfig({
       "packages/bundu-ui/src/device-code-format.ts",
       "packages/bundu-ui/src/qr-code.ts",
       "packages/bundu-ui/src/icons.ts",
+      "packages/bundu-ui/src/project-icons.ts",
       "packages/bundu-ui/src/app/identity.ts",
       "packages/bundu-ui/styles/pattern/floor.css",
       "packages/bundu-ui/styles/pattern/mzizi-profile.css",

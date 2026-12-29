@@ -17,7 +17,7 @@ import {
   SheetTitle,
 } from "./sheet.js"
 import { Skeleton } from "./skeleton.js"
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.js"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip.js"
 import { PanelLeftIcon } from "./mzizi-icons.js"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
@@ -130,24 +130,27 @@ function SidebarProvider({
 
   return (
     <SidebarContext.Provider value={contextValue}>
-      <div
-        data-slot="sidebar-wrapper"
-        data-portal="https://mzizi.dev/components/sidebar-wrapper"
-        style={
-          {
-            "--sidebar-width": SIDEBAR_WIDTH,
-            "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
-            ...style,
-          } as React.CSSProperties
-        }
-        className={cn(
-          "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </div>
+      {/* The names of the icons in a closed sidebar are tooltips, which need this round them. */}
+      <TooltipProvider>
+        <div
+          data-slot="sidebar-wrapper"
+          data-portal="https://mzizi.dev/components/sidebar-wrapper"
+          style={
+            {
+              "--sidebar-width": SIDEBAR_WIDTH,
+              "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
+              ...style,
+            } as React.CSSProperties
+          }
+          className={cn(
+            "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
+            className
+          )}
+          {...props}
+        >
+          {children}
+        </div>
+      </TooltipProvider>
     </SidebarContext.Provider>
   )
 }

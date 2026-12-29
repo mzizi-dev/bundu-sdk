@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
-import { toIdentity, withBunduUi } from "./registry-identity.mjs";
+import { buildApps, toIdentity, withBunduUi } from "./registry-identity.mjs";
 
 const path = "n13-identity/mzizi-profile-parts.tsx";
 
@@ -31,6 +31,26 @@ describe("toIdentity", () => {
     expect(() =>
       toIdentity('import { Tabs } from "@/components/ui/tabs"', path),
     ).toThrow(/no file for @\/components\/ui\/tabs/);
+  });
+});
+
+describe("buildApps", () => {
+  const list =
+    '/*\n * The one list of Bundu apps, read by this footer.\n */\nexport const BUNDU_APPS = [\n  {\n    id: "news",\n    icon: NewspaperIcon,\n  },\n]';
+
+  it("takes the list and its icons, and leaves the footer behind", () => {
+    const out = buildApps(
+      `import { X } from "@/lib/icons"\n\n${list}\n\nexport interface FooterLink {}\nconst Footer = 1`,
+    );
+    expect(out).toBe(
+      `import {\n  NewspaperIcon,\n  type LucideIcon,\n} from "./mzizi-icons.js"\n\n${list}\n`,
+    );
+  });
+
+  it("stops when the list has moved", () => {
+    expect(() => buildApps("export interface FooterLink {}")).toThrow(
+      /is not where buildApps looks/,
+    );
   });
 });
 
