@@ -175,6 +175,19 @@ export function reactCss(globalsCss, tokensCss) {
       );
     return [...values][0];
   };
+  /** A role whose light and dark values are another role's: written as that role, so it follows its themes. */
+  const LIKE = { "sidebar-accent": "secondary" };
+  const role = (name) => {
+    if (!LIKE[name]) return only(`--${name}`);
+    const values = (n) =>
+      all
+        .filter((d) => d.name === n)
+        .map((d) => d.value)
+        .join(" | ");
+    if (values(`--${name}`) !== values(`--${LIKE[name]}`))
+      throw new Error(`--${name} no longer has the values of --${LIKE[name]}`);
+    return `var(--${LIKE[name]})`;
+  };
   /** Follows `var(--x)` to the value at the end of it. */
   const resolve = (value) => {
     const next = /^var\((--[a-z0-9-]+)\)$/.exec(value)?.[1];
@@ -192,7 +205,7 @@ ${SIDEBAR.map((n) => `  --color-${n}: var(--${n});`).join("\n")}
 :root,
 .dark,
 [data-theme="dark"] {
-${SIDEBAR.map((n) => `  --${n}: ${only(`--${n}`)};`).join("\n")}
+${SIDEBAR.map((n) => `  --${n}: ${role(n)};`).join("\n")}
 }
 
 :root {

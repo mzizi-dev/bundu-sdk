@@ -22,9 +22,9 @@
 :root,
 .dark,
 [data-theme="dark"] {
-  --sidebar: var(--surface);
+  --sidebar: var(--card);
   --sidebar-foreground: var(--text-primary);
-  --sidebar-accent: var(--container);
+  --sidebar-accent: var(--secondary);
   --sidebar-accent-foreground: var(--text-primary);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);

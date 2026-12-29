@@ -46,15 +46,14 @@ const LOCAL = {
   foreground: { light: "#1a1a17", dark: "#f0efe9" },
   // Canon has no "card": a card is `surface` in the registry's own shell.
   // Marketing sites float a WHITE card on the light base for editorial
-  // contrast, which is why light stays #ffffff while dark adopts canon
-  // `surface` (this is drift fix 3 — dark was #1a1917).
+  // contrast, which is why light stays #ffffff; dark is canon `container`.
   cardLight: "#ffffff",
   // Ink used on a saturated fill (primary / destructive) in dark mode.
   onBrightDark: "#1a1917",
-  // Canon `container` dark is #1E1D1A; @bundu/ui has shipped #2a2927 (equal to
-  // `border` dark) since 0.1.0. Only the LIGHT value was in scope for this
+  // Canon `container` dark is #1E1D1A; @bundu/ui has shipped #2a2927
+  // since 0.1.0. Only the LIGHT value was in scope for this
   // pass. See RESIDUAL-DRIFT in the PR body.
-  secondaryDark: "#2a2927",
+  mutedDark: "#2a2927",
   white: "#ffffff",
   // Touch targets — an accessibility mandate, not a colour. The Bundu floor
   // (mzizi-registry 4.45.0, owner rulings 2026-11-19): a 45px hit region on
@@ -350,12 +349,20 @@ function declarations(m) {
     "semantic",
     "--card",
     lit(LOCAL.cardLight),
-    v("--surface"),
-    "Dark was #1a1917 before 0.2.0 — drift fix 3. Light stays white: a " +
-      "marketing card floats above the base by design.",
+    v("--container"),
+    "Dark is `container`: `surface` is 1.04:1 from the page, so a card on it " +
+      "did not show (mzizi-registry#943). Light stays white: a marketing card " +
+      "floats above the base by design.",
   );
   push("semantic", "--card-foreground", v("--foreground"), v("--foreground"));
-  push("semantic", "--popover", v("--card"), v("--card"));
+  push(
+    "semantic",
+    "--popover",
+    v("--surface"),
+    v("--raised"),
+    "A menu opens over a card, so it stands a step from it. It was the card's " +
+      "own colour (mzizi-registry#943).",
+  );
   push(
     "semantic",
     "--popover-foreground",
@@ -383,8 +390,8 @@ function declarations(m) {
     "semantic",
     "--secondary",
     v("--container"),
-    lit(LOCAL.secondaryDark),
-    "Light was #f4f2ec before 0.2.0 — drift fix 5.",
+    v("--raised"),
+    "A quiet button's fill, a step from the card (mzizi-registry#943).",
   );
   push(
     "semantic",
@@ -397,7 +404,7 @@ function declarations(m) {
     "semantic",
     "--muted",
     v("--container"),
-    lit(LOCAL.secondaryDark),
+    lit(LOCAL.mutedDark),
     "Light was #f4f2ec before 0.2.0 — drift fix 4.",
   );
   push(

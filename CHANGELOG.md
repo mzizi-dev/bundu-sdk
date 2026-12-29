@@ -22,6 +22,34 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 2.11.0] - 2026-12-29
+
+Built from mzizi-registry 4.85.0. Follow-up to mzizi-registry#943 and mzizi-registry#948.
+
+### Changed
+
+- (@bundu/ui) **On a phone the page is 21px clear on both sides** (`--space-page-x`, it was 17px). It was 11px on the
+  left, because the mineral strip lay over the edge. `MineralStrip.astro` and `react/site-mineral-strip` now give the
+  page 6px of room under 48rem. Tablet and desktop edges stay at 28, 35 and 42px.
+  **If your app already makes room for the strip, take that rule out**, or the room counts twice. A bar of your own
+  that is fixed to the screen adds `var(--strip-room, 0px)` to its left. `.container-custom`, `-narrow` and `-prose`
+  take the same 21px on a phone (they were 24px), so a band lines up with the header.
+- (@bundu/ui) **In dark, a card, a button and a menu each stand apart from what is under them.** `--card` is `#1e1d1a`,
+  `--popover` and `--secondary` are `#2e2c29`, and `--border` is `#393734`. In light, a menu is `#eeeeec` on the white
+  card. Secondary text is a little lighter in dark, and a little darker in light (`#494847`), so it still reads on a
+  tinted band. An app that sets these colours itself keeps its own.
+- (@bundu/ui) The quiet button (`outline`) and the fields have a fill of their own and an edge of 3:1.
+- (@bundu/ui) The docs shell (`starlight/`) has the same 21px edge, and its header and "On this page" bar start after
+  the strip.
+- (@bundu/ui) `registryRef` moves to registry 4.85.0.
+
+## [@bundu/identity 0.3.0] - 2026-12-29
+
+### Changed
+
+- (@bundu/identity) The Profile and Settings pages take the same colours and the same 21px phone edge as `@bundu/ui`
+  2.11.0. `identityRef` moves from registry 4.74.0 to 4.85.0; nothing else in the package changes.
+
 ## [@bundu/ui 2.10.0] - 2026-12-29
 
 ### Added
