@@ -36,7 +36,8 @@ Built from mzizi-registry 4.85.0. Follow-up to mzizi-registry#943 and mzizi-regi
   take the same 21px on a phone (they were 24px), so a band lines up with the header.
 - (@bundu/ui) **In dark, a card, a button and a menu each stand apart from what is under them.** `--card` is `#1e1d1a`,
   `--popover` and `--secondary` are `#2e2c29`, and `--border` is `#393734`. In light, a menu is `#eeeeec` on the white
-  card. Secondary text is a little lighter in dark. An app that sets these colours itself keeps its own.
+  card. Secondary text is a little lighter in dark, and a little darker in light (`#494847`), so it still reads on a
+  tinted band. An app that sets these colours itself keeps its own.
 - (@bundu/ui) The quiet button (`outline`) and the fields have a fill of their own and an edge of 3:1.
 - (@bundu/ui) The docs shell (`starlight/`) has the same 21px edge, and its header and "On this page" bar start after
   the strip.

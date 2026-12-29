@@ -23,7 +23,7 @@
     },
     {
       "dark": "#050504",
-      "light": "#FAF9F5",
+      "light": "#EEEEEC",
       "name": "muted",
       "usage": "Deepest fill — inset sections, metadata rows, maximum text contrast"
     },
@@ -791,7 +791,7 @@
       "cssVar": "--assurance-none-text",
       "dark": "#D3D3D1",
       "kind": "text",
-      "light": "#504F4E",
+      "light": "#494847",
       "name": "assurance-none-text"
     },
     {
@@ -1155,14 +1155,14 @@
       "cssVar": "--muted",
       "dark": "#050504",
       "kind": "surface",
-      "light": "#FAF9F5",
+      "light": "#EEEEEC",
       "name": "muted"
     },
     {
       "cssVar": "--muted-foreground",
       "dark": "#D3D3D1",
       "kind": "text",
-      "light": "#504F4E",
+      "light": "#494847",
       "name": "muted-foreground"
     },
     {
@@ -1498,7 +1498,7 @@
       "cssVar": "--status-neutral-text",
       "dark": "#D3D3D1",
       "kind": "text",
-      "light": "#504F4E",
+      "light": "#494847",
       "name": "status-neutral-text"
     },
     {
@@ -1652,7 +1652,7 @@
       "cssVar": "--text-secondary",
       "dark": "#D3D3D1",
       "kind": "text",
-      "light": "#504F4E",
+      "light": "#494847",
       "name": "text-secondary"
     },
     {
@@ -1799,7 +1799,7 @@
       "cssVar": "--tier-unverified-text",
       "dark": "#D3D3D1",
       "kind": "text",
-      "light": "#504F4E",
+      "light": "#494847",
       "name": "tier-unverified-text"
     },
     {

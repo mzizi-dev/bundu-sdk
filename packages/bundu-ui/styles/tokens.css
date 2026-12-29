@@ -148,7 +148,7 @@
   /* Deepest fill — inset sections, metadata rows, maximum text contrast. Canon
      calls this background "muted"; the shadcn semantic --muted already owns
      that name below. */
-  --surface-muted: #faf9f5;
+  --surface-muted: #eeeeec;
 
   /* === Per-app brand mineral. --wash mixes it into --surface; the brand-*.css
      overlays repoint it alongside --primary. */
@@ -189,7 +189,7 @@
   --secondary: var(--container);
   --secondary-foreground: var(--foreground);
   --muted: var(--container); /* Light was #f4f2ec before 0.2.0 — drift fix 4. */
-  --muted-foreground: #504f4e;
+  --muted-foreground: #494847;
   --accent: var(--color-cobalt-container);
   --accent-foreground: var(--color-cobalt-on-container);
   --destructive: #b3261e;
@@ -243,7 +243,7 @@
   --assurance-none: #55514b;
   --assurance-none-container: #e5e4e1;
   --assurance-none-on-container: #373635;
-  --assurance-none-text: #504f4e;
+  --assurance-none-text: #494847;
   --assurance-otp: #0047ab;
   --assurance-otp-container: #e3f2fd;
   --assurance-otp-on-container: #002966;
@@ -306,7 +306,7 @@
   --status-neutral: #55514b;
   --status-neutral-container: #e5e4e1;
   --status-neutral-on-container: #373635;
-  --status-neutral-text: #504f4e;
+  --status-neutral-text: #494847;
   --status-premium: #4b0082;
   --status-premium-container: #f3e5f5;
   --status-premium-on-container: #2e004d;
@@ -325,7 +325,7 @@
   --status-warning-text: #5d4037;
   --surface-qr: #ffffff;
   --text-primary: #373635;
-  --text-secondary: #504f4e;
+  --text-secondary: #494847;
   --text-tertiary: #6b6a69;
   --tier-community: #a0522d;
   --tier-community-container: #f5e6d3;
@@ -346,7 +346,7 @@
   --tier-unverified: #55514b;
   --tier-unverified-container: #e5e4e1;
   --tier-unverified-on-container: #373635;
-  --tier-unverified-text: #504f4e;
+  --tier-unverified-text: #494847;
 
   /* === Touch targets — accessibility mandate, 56px comfortable. */
   --touch-target: 45px;
