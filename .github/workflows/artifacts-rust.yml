@@ -1,0 +1,36 @@
+name: Bundu Artifacts Rust
+
+on:
+  pull_request:
+    paths:
+      - "crates/bundu-artifacts/**"
+      - ".github/workflows/artifacts-rust.yml"
+  push:
+    branches: [main]
+    paths:
+      - "crates/bundu-artifacts/**"
+      - ".github/workflows/artifacts-rust.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: crates/bundu-artifacts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy
+      - name: Format
+        run: cargo +1.100.0 fmt --check
+      - name: Lint
+        run: cargo +1.100.0 clippy --all-targets -- -D warnings
+      - name: Test
+        run: cargo +1.100.0 test --all-targets
+      - name: Verify publishable crate
+        run: cargo +1.100.0 package --allow-dirty --offline

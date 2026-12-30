@@ -72,6 +72,14 @@ React Native or a native platform bridge where justified, and Deno over Node
 where supported. JavaScript development uses Vite+ and its VoidZero toolchain.
 npm and pnpm remain necessary for publishing the npm distribution.
 
+## Bundu Artifacts (Rust core)
+
+The [Bundu Artifacts crate](./crates/bundu-artifacts) is the host-independent
+artifact lifecycle foundation. Mzizi owns the viewer contract and presentation;
+Bundu's web and native packages will bind to the same Rust core. See
+[#228](https://github.com/mzizi-dev/bundu-sdk/issues/228) for release and adapter
+readiness. It is not yet an npm package.
+
 ## Tokens
 
 All 21 Mzizi colour families (7 minerals, 7 heritage, 7 experimental) under one
