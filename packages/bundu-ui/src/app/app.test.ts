@@ -1192,6 +1192,8 @@ describe("pure Astro", () => {
     "CopyButton.astro",
     "MessageBox.astro",
     "PickList.astro",
+    // The released notice draws a server-known state without script; the script observes connectivity and dismissal.
+    "ConnectionNotice.astro",
   ];
 
   test("every app component is here and imports no framework", () => {

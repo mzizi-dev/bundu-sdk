@@ -114,6 +114,16 @@ const EXTRA = [
     package: "bundu-ui",
     path: "styles/pattern/mzizi-workspace.css",
   },
+  {
+    registry: "styles/pattern/mzizi-map.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-map.css",
+  },
+  {
+    registry: "styles/pattern/mzizi-status.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-status.css",
+  },
   // The look of app/AppShell and SideNav for an app without Tailwind.
   {
     registry: "styles/pattern/mzizi-sidebar.css",

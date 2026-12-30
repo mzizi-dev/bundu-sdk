@@ -26,6 +26,25 @@ Versions published before then are not renumbered.
 
 - Registry CI now verifies the existing @bundu/server M2M and problem-response helpers against the pinned Mzizi sources and rejects new unmapped server implementations. No published runtime source changes. Refs #225.
 
+## [@bundu/ui 2.12.0] - 2026-12-30
+
+Built from mzizi-registry 4.86.0. Refs mzizi-registry#965.
+
+### Added
+
+- (@bundu/ui) Task items in Astro and React accept an optional description and an explicitly labelled unread or needs-attention marker. Apps own the state, reason and localized label; cloned rows must preserve the marker when updating the title.
+
+- (@bundu/ui) Five canonical Astro exports with contracts: ErrorPage, ConnectionNotice, MapSheet, MapZoomControls and TimelineScrubber, with their status and map styles.
+
+### Changed
+
+- (@bundu/ui) Standard controls keep a drawn minimum and accessible hit region separately, as in the registry floor correction.
+- (@bundu/ui) `registryRef` moves to registry 4.86.0; identity stays on 4.85.0.
+
+### Security
+
+- (@bundu/ui) Discover metadata escapes `<` in string JSON-LD as well as objects; breadcrumb rendering follows the released registry.
+
 ## [@bundu/ui 2.11.0] - 2026-12-29
 
 Built from mzizi-registry 4.85.0. Follow-up to mzizi-registry#943 and mzizi-registry#948.
