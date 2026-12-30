@@ -207,12 +207,7 @@ impl Artifact {
 
     /// Accept exactly one consecutive chunk. Retries must not duplicate text.
     /// The byte limit is supplied by the host and applies to each revision.
-    pub fn append(
-        &mut self,
-        token: &DraftToken,
-        ordinal: u64,
-        chunk: &str,
-    ) -> Result<(), Error> {
+    pub fn append(&mut self, token: &DraftToken, ordinal: u64, chunk: &str) -> Result<(), Error> {
         let max_bytes = self.max_bytes;
         let draft = self.draft_mut(token)?;
         if ordinal != draft.next_chunk {
@@ -269,9 +264,7 @@ impl Artifact {
         match action {
             Action::Copy => caps.copy,
             Action::Download => caps.download,
-            Action::Edit => {
-                caps.edit && self.draft.is_none() && revision == self.latest_revision()
-            }
+            Action::Edit => caps.edit && self.draft.is_none() && revision == self.latest_revision(),
             Action::Share => caps.share,
             Action::Run => caps.sandbox_run && self.metadata.kind == Kind::Code,
             Action::Preview => caps.sandbox_preview && self.metadata.kind == Kind::WebSource,
@@ -309,7 +302,10 @@ mod tests {
         let token = a.begin(0).unwrap();
         assert_eq!(a.status(), Status::Writing);
         a.append(&token, 0, "## Heading\n").unwrap();
-        assert_eq!(a.append(&token, 0, "duplicate"), Err(Error::OutOfOrderChunk));
+        assert_eq!(
+            a.append(&token, 0, "duplicate"),
+            Err(Error::OutOfOrderChunk)
+        );
         assert_eq!(a.append(&token, 2, "skipped"), Err(Error::OutOfOrderChunk));
         a.append(&token, 1, "Shona: mhoro").unwrap();
         assert_eq!(a.finish(&token), Ok(1));
