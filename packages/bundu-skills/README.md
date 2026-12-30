@@ -27,10 +27,14 @@ For Codex, open the repository as a trusted workspace and install
 `bundu-skills` from its Bundu SDK marketplace in the plugin directory.
 The repository catalog is `.agents/plugins/marketplace.json`.
 
-These skills complement (not replace)
-[the Mzizi marketplace](https://github.com/mzizi-dev/mzizi-plugin) and
-`@nyuchi/mzizi-skills`. Load the applicable Mzizi skills separately for
-architecture, language, design, registry and development governance.
+These skills complement, not replace, the canonical Mzizi skills. Their checked
+local prerequisite is `@nyuchi/mzizi-skills` version `0.39.0` (Mzizi plugin
+`1.27.0`). Each Bundu skill names its required canonical skill IDs. The host must
+resolve those IDs from an already-installed, reviewed local skill registry or
+verified bundled package; the Bundu pack does not copy them or fetch them by URL.
+A missing or unverified version or ID blocks Mzizi-dependent implementation,
+rather than silently using another version. Installing or updating Mzizi is a
+separate, explicit user action. No runtime dependency or installer is added.
 
 Rust first on every device; Astro, React Native and native bridges only where
 justified. These instructions do not introduce a new runtime or architecture.

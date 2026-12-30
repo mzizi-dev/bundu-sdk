@@ -26,6 +26,13 @@ Versions published before then are not renumbered.
 
 - Registry CI now verifies the existing @bundu/server M2M and problem-response helpers against the pinned Mzizi sources and rejects new unmapped server implementations. No published runtime source changes. Refs #225.
 
+## [@bundu/skills 0.2.0] - 2026-12-30
+
+### Changed
+
+- (@bundu/skills) Require the locally verified Mzizi skills version 0.39.0 (Mzizi plugin 1.27.0) and explicitly named canonical skill IDs for each implementation workflow. If the host cannot verify the prerequisite, stop Mzizi-dependent implementation and report the gap. A separately reviewed upgrade can update the pinned prerequisite in a future release.
+- (@bundu/skills) Remove remote instruction loading. The five shared Bundu skill files remain the canonical source for npm, Codex and Claude Code. No connector, automatic installation, copied Mzizi skill or runtime dependency is added.
+
 ## [@bundu/ui 2.12.0] - 2026-12-30
 
 Built from mzizi-registry 4.86.0. Refs mzizi-registry#965.

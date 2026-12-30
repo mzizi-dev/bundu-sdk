@@ -5,7 +5,15 @@ description: "Use when adopting @bundu/ui, integrating shared application shells
 
 # Integrate shared UI
 
-- Load `mzizi-design`, `mzizi-architecture` and `mzizi-roots` from [Mzizi](https://github.com/mzizi-dev/mzizi-plugin) for the canonical design, contracts and platform selection.
+## Local Mzizi prerequisite
+
+- Required canonical package: `@nyuchi/mzizi-skills` version `0.39.0` (Mzizi plugin `1.27.0`).
+- Required locally installed skill IDs: `mzizi-design`, `mzizi-architecture`, `mzizi-roots`.
+- Resolve these IDs only through the host's already-installed, reviewed local skill registry or a verified bundled package. Verify its version and skill IDs; do not fetch instructions from URLs, install or update packages, or substitute similarly named skills.
+- If any ID or the required version cannot be verified locally, report the missing prerequisite. Stop Mzizi-dependent implementation and do not claim Mzizi compliance. Ask the person to make the checked canonical version available separately. You may describe existing evidence or produce an explicitly provisional gap list.
+
+## Implementation
+
 - Check the installed `@bundu/ui` version, exports and `contracts/index.json`. For Rust, use the corresponding Roots crate instead. For the Astro path, import the published component, such as `@bundu/ui/app/AppShell.astro`, and pass the documented slots and props. For React, use the exported primitives rather than local substitutes.
 - Mount the shared shell exactly once. Let shared navigation, account, state and update components own their layout and behaviour. Keep route data and actions in the consumer. Use the package's theme, globals and product brand overlay; do not paste token values or inline replacement components.
 - For a missing prop, variant or component, reproduce the problem in the consumer, inspect the registry contract, submit the fix upstream and update the SDK pin. Do not edit generated SDK files by hand.
