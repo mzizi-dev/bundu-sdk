@@ -22,6 +22,14 @@ const names = [
   "bundu-ui-integration",
 ];
 
+const mziziPrerequisites = {
+  "bundu-app-integration": ["mzizi-architecture", "mzizi-roots"],
+  "bundu-identity-integration": ["mzizi-architecture", "mzizi-roots"],
+  "bundu-messaging-integration": ["mzizi-architecture", "mzizi-roots"],
+  "bundu-server-integration": ["mzizi-backend", "mzizi-roots"],
+  "bundu-ui-integration": ["mzizi-design", "mzizi-architecture", "mzizi-roots"],
+};
+
 describe("Bundu skills distribution", () => {
   test("both marketplaces resolve the same npm package directory", () => {
     expect(codex.name).toBe(claude.name);
@@ -55,7 +63,24 @@ describe("Bundu skills distribution", () => {
           "^---\\nname: " + name + '\\ndescription: "[^"\\n]+"\\n---\\n',
         ),
       );
-      expect(body).toContain("https://github.com/mzizi-dev/mzizi-plugin");
+      // Portable readers load individual skill bodies, not this README.
+      // A prerequisite must be local, exact and fail closed in every skill.
+      expect(body).toContain(
+        "Required canonical package: `@nyuchi/mzizi-skills` version `0.39.0` (Mzizi plugin `1.27.0`).",
+      );
+      const expectedIds = mziziPrerequisites[name]
+        .map((id) => "`" + id + "`")
+        .join(", ");
+      expect(body).toContain(
+        "Required locally installed skill IDs: " + expectedIds + ".",
+      );
+      expect(body).toContain(
+        "already-installed, reviewed local skill registry",
+      );
+      expect(body).toContain("do not fetch instructions from URLs");
+      expect(body).toContain("Stop Mzizi-dependent implementation");
+      expect(body).not.toMatch(/https?:\/\/|AGENTS\.md/);
+      expect(body).not.toMatch(/<!--|\$Format:/);
     }
     expect(pkg.dependencies).toBeUndefined();
     expect(pkg.scripts).toBeUndefined();
