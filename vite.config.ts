@@ -60,6 +60,12 @@ export default defineConfig({
       "packages/bundu-ui/src/app/nav.ts",
       "packages/bundu-ui/src/*.astro",
       "packages/bundu-ui/src/{app,discover}/**/*.astro",
+      // These three Astro sources and two styles are exact registry syncs.
+      "packages/bundu-ui/src/ui/MapSheet.astro",
+      "packages/bundu-ui/src/ui/MapZoomControls.astro",
+      "packages/bundu-ui/src/ui/TimelineScrubber.astro",
+      "packages/bundu-ui/styles/pattern/mzizi-map.css",
+      "packages/bundu-ui/styles/pattern/mzizi-status.css",
       // Everything @bundu/identity syncs from the registry (`pnpm registry:sync`).
       "packages/bundu-identity/src/registry/**",
       "packages/bundu-identity/styles/**",

@@ -50,7 +50,12 @@ const contracts: Contract[] = index.contracts.map(
 
 // Keyed by path from the package root: "/src/<…>.astro".
 const components = import.meta.glob<{ default: unknown }>(
-  ["/src/*.astro", "/src/app/*.astro", "/src/discover/*.astro"],
+  [
+    "/src/*.astro",
+    "/src/app/*.astro",
+    "/src/discover/*.astro",
+    "/src/ui/*.astro",
+  ],
   { eager: true },
 );
 

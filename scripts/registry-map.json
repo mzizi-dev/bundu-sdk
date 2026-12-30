@@ -769,6 +769,41 @@
       "package": "bundu-ui",
       "path": "src/ui/variants.ts",
       "registry": "n2-primitives/ui-variants.ts"
+    },
+    "map-parts": {
+      "package": "bundu-ui",
+      "path": "src/ui/map-parts.ts",
+      "registry": "n2-primitives/map-parts.ts"
+    },
+    "map-zoom": {
+      "package": "bundu-ui",
+      "path": "src/ui/MapZoomControls.astro",
+      "registry": "n2-primitives/map-zoom.astro"
+    },
+    "mzizi-connection-notice": {
+      "package": "bundu-ui",
+      "path": "src/app/ConnectionNotice.astro",
+      "registry": "n5-resilience/mzizi-connection-notice.astro"
+    },
+    "mzizi-error-page": {
+      "package": "bundu-ui",
+      "path": "src/app/ErrorPage.astro",
+      "registry": "n5-resilience/mzizi-error-page.astro"
+    },
+    "mzizi-map-sheet": {
+      "package": "bundu-ui",
+      "path": "src/ui/MapSheet.astro",
+      "registry": "n3-brand/mzizi-map-sheet.astro"
+    },
+    "mzizi-status-words": {
+      "package": "bundu-ui",
+      "path": "src/app/mzizi-status-words.ts",
+      "registry": "n5-resilience/mzizi-status-words.ts"
+    },
+    "mzizi-timeline-scrubber": {
+      "package": "bundu-ui",
+      "path": "src/ui/TimelineScrubber.astro",
+      "registry": "n3-brand/mzizi-timeline-scrubber.astro"
     }
   },
   "assets": {
