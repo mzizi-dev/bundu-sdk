@@ -1,0 +1,8 @@
+/*
+ * The Shell set: The frame round an app: the Bundu header, the sidebar, the phone menu, the footer, the account panel, and what shows when the app is offline, has an update or fails.
+ * Built by `pnpm registry:sync` from the registry's lib/sets.json.
+ */
+@import "../pattern/floor.css";
+@import "../pattern/mzizi-shell.css";
+@import "../pattern/mzizi-status.css";
+@import "../pattern/mzizi-theme.css";

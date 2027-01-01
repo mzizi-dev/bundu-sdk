@@ -74,6 +74,29 @@ developed by Nyuchi. This package is not Mzizi itself.
   resolved to a literal hex per mode, for the surfaces that cannot consume CSS at all:
   Expo (`mukoko-weather-mobile`) and Satori-based OG-image / email / PDF generators.
 
+## A whole set from one import
+
+The package holds the same sets that `mz add <set>` installs, from the same list: `shell`, `profile`,
+`chat`, `tasks`, `payments` and `events`. Load a set's look once, after your tokens, and take its
+parts from one place:
+
+```astro
+---
+import "@bundu/ui/sets/profile.css";
+import { ProfileCard, ProfilePage } from "@bundu/ui/sets/profile";
+---
+<ProfilePage label="Settings" tabs={tabs}>
+  <ProfileCard slot="card" view="settings" name="Tariro Moyo" switchHref="/profile" />
+</ProfilePage>
+```
+
+A React app imports `@bundu/ui/react/sets/profile`, with the same stylesheet. Where two parts of a
+set use one name, the set gives it to the part that comes first, and the other keeps it at its own
+entry point.
+
+To own the files instead, run `npx @nyuchi/mzizi-cli add profile`: the parts land in your project, and
+`mz update` keeps them current.
+
 ## Generated, not transcribed
 
 `styles/tokens.css`, `styles/theme.css`, `tokens.json`, `tailwind-palette.mjs` and every

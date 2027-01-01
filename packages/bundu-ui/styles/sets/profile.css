@@ -1,0 +1,7 @@
+/*
+ * The Profile set: A person's own Profile and Settings pages: the card with the band of hexagons, the tabs, and the rows and groups inside them.
+ * Built by `pnpm registry:sync` from the registry's lib/sets.json.
+ */
+@import "../pattern/floor.css";
+@import "../pattern/mzizi-profile.css";
+@import "../pattern/mzizi-theme.css";

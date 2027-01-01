@@ -10,7 +10,10 @@ vi.mock("next/navigation", () => ({ usePathname: () => "/places" }));
 const PKG = fileURLToPath(new URL("..", import.meta.url));
 const names = Object.keys(
   JSON.parse(readFileSync(`${PKG}package.json`, "utf8")).exports,
-).flatMap((key) => /^\.\/react\/(.+)$/.exec(key)?.[1] ?? []);
+).flatMap((key) => /^\.\/react\/([^/]+)$/.exec(key)?.[1] ?? []);
+const sets = Object.keys(
+  JSON.parse(readFileSync(`${PKG}package.json`, "utf8")).exports,
+).flatMap((key) => /^\.\/react\/sets\/(.+)$/.exec(key)?.[1] ?? []);
 const load = (name: string): Promise<Record<string, ComponentType<never>>> =>
   import(`../dist/react/${name}.js`);
 const draw = (part: unknown, props: object, ...children: unknown[]) =>
@@ -20,6 +23,20 @@ describe("@bundu/ui/react", () => {
   it.each(names)("%s loads and has types", async (name) => {
     expect(Object.keys(await load(name)).length).toBeGreaterThan(0);
     expect(readdirSync(`${PKG}dist/react`)).toContain(`${name}.d.ts`);
+  });
+
+  it.each(sets)("the %s set loads, and holds its parts", async (set) => {
+    const all = Object.keys(await import(`../dist/react/sets/${set}.js`));
+    const files = readFileSync(
+      `${PKG}dist/react/sets/${set}.js`,
+      "utf8",
+    ).matchAll(/export \* from "\.\.\/(.+)\.js"/g);
+    for (const [, file] of files)
+      expect(all).toEqual(
+        expect.arrayContaining(
+          Object.keys(await load(file)).filter((name) => name !== "default"),
+        ),
+      );
   });
 
   it("keeps the client mark on the parts that need it", () => {

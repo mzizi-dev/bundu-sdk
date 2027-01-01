@@ -13,5 +13,5 @@
     "types": []
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.test.ts", "src/react"]
+  "exclude": ["src/**/*.test.ts", "src/react", "src/sets"]
 }

@@ -22,6 +22,17 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Added
+
+- **@bundu/ui: a whole set from one import.** `@bundu/ui/sets/<set>` (Astro), `@bundu/ui/react/sets/<set>`
+  and `@bundu/ui/sets/<set>.css`, for `shell`, `profile`, `chat`, `tasks`, `payments` and `events`. The
+  list is the registry's `lib/sets.json`, the one `mz add <set>` reads, and the sync stops when the
+  package lacks a part of a set. Refs #234.
+- **@bundu/ui: twenty React parts** those sets hold that the package did not: the account panel, tabs,
+  connection notice, error page, empty state, the profile page with its card, tabs and settings rows,
+  the conversation row, the typing indicator, the discover card and the parts of its page, the RSVP
+  button and the ticket.
+
 ### Changed
 
 - Registry CI now verifies the existing @bundu/server M2M and problem-response helpers against the pinned Mzizi sources and rejects new unmapped server implementations. No published runtime source changes. Refs #225.
