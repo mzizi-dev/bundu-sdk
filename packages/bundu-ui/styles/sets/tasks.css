@@ -1,0 +1,5 @@
+/*
+ * The Tasks set: Tasks as a list or a board: the task, its column, the search box above them, and the menu and panel that open from one.
+ * Built by `pnpm registry:sync` from the registry's lib/sets.json.
+ */
+@import "../pattern/mzizi-workspace.css";

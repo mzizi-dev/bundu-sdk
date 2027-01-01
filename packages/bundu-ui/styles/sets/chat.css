@@ -1,0 +1,6 @@
+/*
+ * The Chat set: A conversation between people or with an assistant: the list of conversations, a message with its receipt, and the box it is written in.
+ * Built by `pnpm registry:sync` from the registry's lib/sets.json.
+ */
+@import "../pattern/mzizi-chat.css";
+@import "../pattern/mzizi-workspace.css";

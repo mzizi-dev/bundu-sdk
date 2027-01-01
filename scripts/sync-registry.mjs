@@ -57,6 +57,7 @@ import {
   withBunduUi,
 } from "./registry-identity.mjs";
 import { toPackage } from "./registry-imports.mjs";
+import { buildSets } from "./registry-sets.mjs";
 import { REACT_SOURCES, reactCss, toReact } from "./registry-react.mjs";
 import { fetchRetry } from "./fetch-retry.mjs";
 import { requiresRegistrySource } from "./registry-provenance.mjs";
@@ -157,6 +158,9 @@ const from = fromIdx === -1 ? null : resolve(args[fromIdx + 1] ?? "");
 const tokensFromIdx = args.indexOf("--tokens-from");
 const tokensFrom =
   tokensFromIdx === -1 ? null : resolve(args[tokensFromIdx + 1] ?? "");
+const setsFromIdx = args.indexOf("--sets-from");
+const setsFrom =
+  setsFromIdx === -1 ? null : resolve(args[setsFromIdx + 1] ?? "");
 const identityFromIdx = args.indexOf("--identity-from");
 const identityFrom =
   identityFromIdx === -1 ? null : resolve(args[identityFromIdx + 1] ?? "");
@@ -176,6 +180,9 @@ const tokensRef = safeRef(pin.tokensRef ?? pin.ref);
 
 /** The commit @bundu/identity comes from, apart from `ref` for the same reason. */
 const identityRef = safeRef(pin.identityRef ?? pin.ref);
+
+/** The commit the list of sets (lib/sets.json) comes from, apart from `ref` for the same reason. */
+const setsRef = safeRef(pin.setsRef ?? pin.ref);
 
 /** A file from the registry, at a pinned ref (or the local checkout). */
 async function read(path, binary = false, at = ref, localDir = from) {
@@ -292,6 +299,44 @@ for (const name of IDENTITY_STYLES) {
       at: identityRef,
     });
   }
+}
+
+// The sets, last: they are built from the files above (scripts/registry-sets.mjs).
+const ui = new Map(
+  outputs
+    .filter(
+      (o) =>
+        typeof o.body === "string" &&
+        o.file.startsWith(`${PACKAGES["bundu-ui"]}/`),
+    )
+    .map((o) => [relative(PACKAGES["bundu-ui"], o.file), o.body]),
+);
+for (const { path, body } of buildSets({
+  sets: JSON.parse(
+    await read("lib/sets.json", false, setsRef, setsFrom ?? from),
+  ),
+  items: new Map(
+    JSON.parse(await read("registry.json")).items.map((i) => [i.name, i]),
+  ),
+  astroParts: new Set(
+    JSON.parse(await read("contracts/index.json")).contracts.map(
+      (c) => c.astro,
+    ),
+  ),
+  astro: new Map(
+    Object.values(map.components)
+      .filter((e) => e.package === "bundu-ui")
+      .map((e) => [basename(e.registry), e.path]),
+  ),
+  react: new Set(REACT_SOURCES.map((p) => basename(p))),
+  sources: ui,
+  styles: new Set(
+    [...ui.keys()]
+      .filter((p) => p.startsWith("styles/pattern/"))
+      .map((p) => basename(p)),
+  ),
+})) {
+  outputs.push({ file: dest("bundu-ui", path), body, at: setsRef });
 }
 
 let drift = 0;

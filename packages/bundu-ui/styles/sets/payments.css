@@ -1,0 +1,5 @@
+/*
+ * The Payments set: Paying for something, from what it costs to the receipt: the order, the ways to pay, how the payment is going, and what a person keeps.
+ * Built by `pnpm registry:sync` from the registry's lib/sets.json.
+ */
+@import "../pattern/mzizi-payment.css";

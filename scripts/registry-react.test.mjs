@@ -40,7 +40,7 @@ describe("the entry points", () => {
     const { exports } = JSON.parse(read("packages/bundu-ui/package.json"));
     expect(
       Object.keys(exports)
-        .filter((key) => key.startsWith("./react/"))
+        .filter((key) => /^\.\/react\/[^/]+$/.test(key))
         .sort(),
     ).toEqual(REACT_EXPORTS.map((p) => `./react/${reactName(p)}`).sort());
     expect(new Set(REACT_SOURCES.map(reactName)).size).toBe(

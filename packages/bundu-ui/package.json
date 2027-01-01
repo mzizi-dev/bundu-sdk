@@ -492,7 +492,123 @@
     "./assets/brand/kweli-icon-512.png": "./assets/brand/kweli-icon-512.png",
     "./assets/brand/kweli-icon-maskable-512.png": "./assets/brand/kweli-icon-maskable-512.png",
     "./assets/brand/kweli-apple-touch-icon.png": "./assets/brand/kweli-apple-touch-icon.png",
-    "./tailwind-palette": "./tailwind-palette.mjs"
+    "./tailwind-palette": "./tailwind-palette.mjs",
+    "./react/app-account-panel": {
+      "types": "./dist/react/app-account-panel.d.ts",
+      "import": "./dist/react/app-account-panel.js"
+    },
+    "./react/app-tab-nav": {
+      "types": "./dist/react/app-tab-nav.d.ts",
+      "import": "./dist/react/app-tab-nav.js"
+    },
+    "./react/mzizi-connection-notice": {
+      "types": "./dist/react/mzizi-connection-notice.d.ts",
+      "import": "./dist/react/mzizi-connection-notice.js"
+    },
+    "./react/mzizi-error-page": {
+      "types": "./dist/react/mzizi-error-page.d.ts",
+      "import": "./dist/react/mzizi-error-page.js"
+    },
+    "./react/mzizi-profile-page-layout": {
+      "types": "./dist/react/mzizi-profile-page-layout.d.ts",
+      "import": "./dist/react/mzizi-profile-page-layout.js"
+    },
+    "./react/mzizi-profile-card": {
+      "types": "./dist/react/mzizi-profile-card.d.ts",
+      "import": "./dist/react/mzizi-profile-card.js"
+    },
+    "./react/mzizi-profile-tabs": {
+      "types": "./dist/react/mzizi-profile-tabs.d.ts",
+      "import": "./dist/react/mzizi-profile-tabs.js"
+    },
+    "./react/mzizi-profile-parts": {
+      "types": "./dist/react/mzizi-profile-parts.d.ts",
+      "import": "./dist/react/mzizi-profile-parts.js"
+    },
+    "./react/mzizi-profile-words": {
+      "types": "./dist/react/mzizi-profile-words.d.ts",
+      "import": "./dist/react/mzizi-profile-words.js"
+    },
+    "./react/mzizi-settings-group": {
+      "types": "./dist/react/mzizi-settings-group.d.ts",
+      "import": "./dist/react/mzizi-settings-group.js"
+    },
+    "./react/mzizi-settings-row": {
+      "types": "./dist/react/mzizi-settings-row.d.ts",
+      "import": "./dist/react/mzizi-settings-row.js"
+    },
+    "./react/app-empty-state": {
+      "types": "./dist/react/app-empty-state.d.ts",
+      "import": "./dist/react/app-empty-state.js"
+    },
+    "./react/mzizi-conversation-row": {
+      "types": "./dist/react/mzizi-conversation-row.d.ts",
+      "import": "./dist/react/mzizi-conversation-row.js"
+    },
+    "./react/typing-indicator": {
+      "types": "./dist/react/typing-indicator.d.ts",
+      "import": "./dist/react/typing-indicator.js"
+    },
+    "./react/discover-card": {
+      "types": "./dist/react/discover-card.d.ts",
+      "import": "./dist/react/discover-card.js"
+    },
+    "./react/discover-detail-hero": {
+      "types": "./dist/react/discover-detail-hero.d.ts",
+      "import": "./dist/react/discover-detail-hero.js"
+    },
+    "./react/discover-meta-list": {
+      "types": "./dist/react/discover-meta-list.d.ts",
+      "import": "./dist/react/discover-meta-list.js"
+    },
+    "./react/discover-detail-actions": {
+      "types": "./dist/react/discover-detail-actions.d.ts",
+      "import": "./dist/react/discover-detail-actions.js"
+    },
+    "./react/mzizi-rsvp-button": {
+      "types": "./dist/react/mzizi-rsvp-button.d.ts",
+      "import": "./dist/react/mzizi-rsvp-button.js"
+    },
+    "./react/mzizi-ticket-card": {
+      "types": "./dist/react/mzizi-ticket-card.d.ts",
+      "import": "./dist/react/mzizi-ticket-card.js"
+    },
+    "./sets/shell": "./src/sets/shell.ts",
+    "./sets/shell.css": "./styles/sets/shell.css",
+    "./react/sets/shell": {
+      "types": "./dist/react/sets/shell.d.ts",
+      "import": "./dist/react/sets/shell.js"
+    },
+    "./sets/profile": "./src/sets/profile.ts",
+    "./sets/profile.css": "./styles/sets/profile.css",
+    "./react/sets/profile": {
+      "types": "./dist/react/sets/profile.d.ts",
+      "import": "./dist/react/sets/profile.js"
+    },
+    "./sets/chat": "./src/sets/chat.ts",
+    "./sets/chat.css": "./styles/sets/chat.css",
+    "./react/sets/chat": {
+      "types": "./dist/react/sets/chat.d.ts",
+      "import": "./dist/react/sets/chat.js"
+    },
+    "./sets/tasks": "./src/sets/tasks.ts",
+    "./sets/tasks.css": "./styles/sets/tasks.css",
+    "./react/sets/tasks": {
+      "types": "./dist/react/sets/tasks.d.ts",
+      "import": "./dist/react/sets/tasks.js"
+    },
+    "./sets/payments": "./src/sets/payments.ts",
+    "./sets/payments.css": "./styles/sets/payments.css",
+    "./react/sets/payments": {
+      "types": "./dist/react/sets/payments.d.ts",
+      "import": "./dist/react/sets/payments.js"
+    },
+    "./sets/events": "./src/sets/events.ts",
+    "./sets/events.css": "./styles/sets/events.css",
+    "./react/sets/events": {
+      "types": "./dist/react/sets/events.d.ts",
+      "import": "./dist/react/sets/events.js"
+    }
   },
   "scripts": {
     "build": "pnpm --filter @bundu/server run build && node scripts/build-js.mjs",

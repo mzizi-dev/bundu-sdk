@@ -30,11 +30,23 @@ export const REACT_EXPORTS = [
   "n7-shell/app-switcher.tsx",
   "n7-shell/theme-toggle.tsx",
   "n7-shell/app-notice.tsx",
+  "n7-shell/app-account-panel.tsx",
+  "n7-shell/app-tab-nav.tsx",
+  "n5-resilience/mzizi-connection-notice.tsx",
+  "n5-resilience/mzizi-error-page.tsx",
   "n3-brand/app-brand-mark.tsx",
   "n3-brand/site-mineral-strip.tsx",
   // Pages to read, and rows to set things with.
   "n6-pages/mzizi-reading-page.tsx",
   "n2-primitives/settings-layout.tsx",
+  // The profile and settings pages, with the same markup as app/ProfilePage and its rows.
+  "n13-identity/mzizi-profile-page-layout.tsx",
+  "n13-identity/mzizi-profile-card.tsx",
+  "n13-identity/mzizi-profile-tabs.tsx",
+  "n13-identity/mzizi-profile-parts.tsx",
+  "n13-identity/mzizi-profile-words.tsx",
+  "n13-identity/mzizi-settings-group.tsx",
+  "n13-identity/mzizi-settings-row.tsx",
   // Work: a search box, tasks, a panel beside the page and a menu.
   "n6-pages/mzizi-search-field.tsx",
   "n6-pages/mzizi-task-item.tsx",
@@ -44,10 +56,13 @@ export const REACT_EXPORTS = [
   "n6-pages/mzizi-action-menu.tsx",
   "n6-pages/mzizi-icon-picker.tsx",
   "n6-pages/mzizi-copy-button.tsx",
+  "n6-pages/app-empty-state.tsx",
   // A chat: a message, the box it is written in and the list "/" opens.
   "n6-pages/mzizi-chat-message.tsx",
   "n6-pages/mzizi-message-box.tsx",
   "n6-pages/mzizi-pick-list.tsx",
+  "n3-brand/mzizi-conversation-row.tsx",
+  "n2-primitives/typing-indicator.tsx",
   // Paying: what for, how, how it is going and the receipt.
   "n2-primitives/order-summary.tsx",
   "n2-primitives/payment-method-picker.tsx",
@@ -59,7 +74,13 @@ export const REACT_EXPORTS = [
   "n6-pages/discover-search.tsx",
   "n6-pages/discover-category-chip.tsx",
   "n6-pages/discover-category-chips.tsx",
+  "n6-pages/discover-card.tsx",
+  "n6-pages/discover-detail-hero.tsx",
+  "n6-pages/discover-meta-list.tsx",
+  "n6-pages/discover-detail-actions.tsx",
   "n3-brand/mzizi-event-card.tsx",
+  "n3-brand/mzizi-rsvp-button.tsx",
+  "n3-brand/mzizi-ticket-card.tsx",
   "n3-brand/mzizi-place-card.tsx",
   "n3-brand/mzizi-cover-header.tsx",
   // Trust.
@@ -73,6 +94,7 @@ export const REACT_EXPORTS = [
 
 /** Under components/registry/ in the registry. Used by the files above, not exported. */
 export const REACT_PARTS = [
+  "n13-identity/mzizi-identity.ts",
   "n2-primitives/app-money.tsx",
   "n2-primitives/button.tsx",
   "n2-primitives/input.tsx",
@@ -94,10 +116,13 @@ export const REACT_PARTS = [
   "n3-brand/mzizi-harness.tsx",
   "n3-brand/mzizi-trust-tier-data.ts",
   "n3-brand/mzizi-trust-tiers.ts",
+  "n5-resilience/mzizi-status-words.ts",
+  "n6-pages/discover-open-in-app.tsx",
+  "n6-pages/discover-open-link.ts",
   "n6-pages/mzizi-message-receipt.ts",
   "n6-pages/mzizi-pick-list-control.ts",
-  "n6-pages/mzizi-task-state.ts",
   "n6-pages/mzizi-plugin-state.ts",
+  "n6-pages/mzizi-task-state.ts",
   "n7-shell/app-nav.ts",
 ];
 
